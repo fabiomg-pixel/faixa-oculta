@@ -1,0 +1,50 @@
+# Edição especial: Melhores do ano
+
+Uma edição única, com música, cinema e livros, feita a partir das listas de melhores do ano da crítica.
+Fica no documento `melhores/<ano>` do artefato https://claude.ai/artifact/955jruTrT56VTc12DpqiPS e aparece na
+aba "melhores do ano" do site. É montada aos poucos em dezembro: cada rodada acrescenta as listas que saíram
+desde a anterior, recalcula o consenso e reescreve o que mudou. Leitor, voz e regras de fatos: os de
+`tools/REVISTA.md` §0 e dos briefs `BRIEF_MUSICA.md`, `BRIEF_CINEMA.md`, `BRIEF_LIVROS.md`.
+
+## Listas escolhidas pelo Fabio (2/12/2026)
+- Música: Pitchfork, The Guardian, The Wire; no Brasil, APCA e a votação da crítica do Scream & Yell.
+- Cinema: Sight and Sound, Cahiers du Cinéma, The Guardian; no Brasil, Abraccine e Folha.
+- Livros: New York Times (10 melhores), The Guardian, The New Yorker; no Brasil, Quatro Cinco Um e Folha.
+Se uma lista não sair ou ficar atrás de paywall, use outra de mesmo nível e diga qual no relatório e em `metodo`.
+Lista lida por reprodução (Wikipedia, agregador) diz isso. Nada de posição, título ou autor de memória.
+
+## Documento `melhores/<ano>`
+```json
+{ "titulo": "Melhores de 2026", "manchete": "frase de capa", "atualizado": "AAAA-MM-DD",
+  "editorial": "4 a 6 frases: o que as listas dizem do ano até agora",
+  "metodo": "como lemos as listas: quais, pontuação, limites",
+  "listas": [ { "id", "area": "musica|cinema|livros", "area_rot", "nome", "veiculo", "pais", "url", "data",
+                "status": "publicada|aguardando", "criterio", "leitura": "2 ou 3 frases sobre o que a lista revela",
+                "top": [ { "pos", "titulo", "autor", "chave" } ] } ],
+  "areas": [ { "id": "musica|cinema|livros", "titulo", "sub", "abertura": "3 a 5 frases",
+               "obras": [ { "posicao", "chave", "titulo", "autor", "ano", "pais", "capa": "/_blob/<id>",
+                            "listas": [ { "lista", "pos" } ], "texto": "1 ou 2 frases", "olho",
+                            "resenha": ["3 parágrafos, 150 a 220 palavras: o que é, por que a crítica premiou, o que observar"],
+                            "recepcao": "posições e crítica com nomes", "onde": "onde ouvir/ver/ler no Brasil",
+                            "fonte", "ouvir", "imdb", "trailer_url" } ],
+               "temas": [ { "titulo", "texto": ["2 ou 3 parágrafos"] } ] } ],
+  "temas": [ { "titulo", "texto": [] } ],
+  "fontes": [ { "fonte", "url" } ] }
+```
+- `obras`: as 10 primeiras do consenso de cada área (mais, se houver empate no 10º). Obra que só uma lista brasileira
+  destacou e que nenhuma internacional citou pode entrar como destaque brasileiro no fim da área, com `posicao` "BR".
+- `temas` de área: 2 a 3 análises do que as listas mostram (tendências, países, gêneros, divergência entre a crítica
+  brasileira e a estrangeira). `temas` gerais: 1 a 3 que atravessam as áreas.
+- Capas: `tools/capas_obras.py` para filmes e livros; iTunes para discos (REVISTA.md §1). Sem capa confirmada, sem campo.
+- Obra que já saiu numa edição mensal pode voltar aqui (é a lista do ano), com texto novo.
+
+## Cada rodada
+1. `git pull`; exporte `melhores` (ArtifactData list, out_dir) e leia a versão atual.
+2. Para cada lista "aguardando", veja se saiu (e se a "publicada" ganhou atualização). Levante os 20 primeiros com
+   `chave` = slug do título + "--" + slug do autor (a mesma obra precisa da mesma chave em todas as listas).
+3. `python3 -I tools/melhores.py listas_*.json --top 15 --saida ranking.json` dá o consenso por área.
+4. Escreva ou atualize as obras do top 10 de cada área (só as novas ou as que mudaram de posição precisam de texto novo),
+   os temas e o editorial. Pontuação e listas usadas vão em `metodo`.
+5. Grave com ArtifactData "set" (if_version da versão lida), suba capas novas e publique pelo `tools/PUBLICAR.md`,
+   exportando também a coleção `melhores`. Commit "Melhores de 2026: <o que entrou>".
+6. Relatório curto: listas novas, mudanças no topo, o que ficou sem confirmação, hash do commit.
