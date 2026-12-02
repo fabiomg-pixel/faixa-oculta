@@ -8,7 +8,8 @@ Só entram listas com status "publicada". A mesma obra em listas diferentes prec
 
 Pontuação (simples e explícita, para o texto "Como lemos as listas"):
 - lista ranqueada: 1º lugar vale 20 pontos, 2º vale 19 ... 20º vale 1; abaixo do 20º vale 1.
-- lista sem ranking (ordem alfabética, seleção sem posições): 10 pontos para cada obra.
+- lista sem ranking (ordem alfabética, seleção sem posições): 10 pontos para cada obra. Uma lista com
+  posições só dentro de categorias (ex.: Quatro Cinco Um) leva "ranqueada": false e também vale 10.
 Ordem: pontos; empate, mais listas; depois a melhor posição.
 Imprime o ranking por área e grava {area: [{chave, titulo, autor, pontos, n_listas, listas: [{lista, pos}]}]}.
 """
@@ -52,7 +53,7 @@ def main():
         for t in l.get("top", []):
             k = norm(t.get("chave") or f"{t.get('titulo')}--{t.get('autor')}")
             o = area.setdefault(k, {"chave": k, "titulo": t.get("titulo"), "autor": t.get("autor"), "pontos": 0, "listas": []})
-            o["pontos"] += pontos(t.get("pos"))
+            o["pontos"] += 10 if l.get("ranqueada") is False else pontos(t.get("pos"))
             o["listas"].append({"lista": l.get("id"), "pos": t.get("pos")})
     out = {}
     for area, obras in por_area.items():
