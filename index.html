@@ -203,6 +203,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .mh-temas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-3); margin-top: var(--sp-4); }
 .mh-temas article h4 { margin: 0 0 6px; font-size: 17px; }
 .mh-temas article p { margin: 0 0 8px; line-height: 1.55; }
+.mh-cancoes { margin-top: var(--sp-4); border-top: 1px solid var(--rule, #ddd); padding-top: var(--sp-3); }
+.mh-cancoes h4 { margin: 0 0 6px; }
+.mh-cancoes ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 14px; }
+.mh-cancoes li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; }
+.mh-cancoes .pos { font: 900 30px/.9 var(--f-display); font-stretch: 62%; color: var(--sec); }
+.mh-cancoes li h5 { margin: 0; font-size: 17px; line-height: 1.25; }
+.mh-cancoes li p { margin: 2px 0 4px; line-height: 1.5; }
 .mh-lista { border-top: 1px solid var(--rule, #ddd); padding: 10px 0; }
 .mh-lista ol { margin: 8px 0; padding-left: 26px; }
 .mh-lista .leit { color: var(--muted); font-style: italic; margin: 6px 0; }
@@ -3767,6 +3774,27 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
         arr(sc.links).length ? h("ul", null, arr(sc.links).map((l) => h("li", null, linkExt(l.url, str(l.titulo)), l.fonte ? h("small", { class: "mh-met" }, ` · ${str(l.fonte)}`) : null))) : null)),
       h("p", { class: "mh-met" }, "Página criada sob demanda pela Faixa Oculta, com fontes lidas; links para os textos originais."))];
   }
+  // Canções do ano: lista de canções (ex.: Paste), à parte do ranking de discos. Mesmos links dos discos: busca no YouTube Music e faixa conferida no Spotify.
+  function blocoCancoes(c, obras) {
+    const titulos = new Map(arr(obras).map((o) => [str(o.titulo), o]));
+    return h("div", { class: "mh-cancoes", id: "mh-cancoes" },
+      h("div", { class: "kicker mono" }, "Canções do ano"),
+      h("h4", null, str(c.titulo || "Canções do ano")),
+      c.nota ? h("p", { class: "mh-met" }, str(c.nota)) : null,
+      h("ol", null, arr(c.itens).map((x) => {
+        const q = encodeURIComponent(`${str(x.autor)} ${str(x.titulo)}`.trim());
+        const d = x.disco_na_edicao;
+        return h("li", null, h("span", { class: "pos", "aria-hidden": "true" }, String(x.pos)),
+          h("div", { style: "min-width:0" },
+            h("h5", null, `${str(x.titulo)} · ${str(x.autor)}`),
+            x.texto ? h("p", null, str(x.texto)) : null,
+            d && d.obra ? h("div", { class: "mh-chips" }, h("span", null, `Do disco ${str(d.obra)}, ${titulos.has(str(d.obra)) ? str(titulos.get(str(d.obra)).posicao) : str(d.posicao)}º do nosso ranking`)) : null,
+            h("div", { class: "links" },
+              h("a", { href: `https://music.youtube.com/search?q=${q}`, target: "_blank", rel: "noopener" }, "YT Music"),
+              safeUrl(x.spotify_url) ? h("a", { href: safeUrl(x.spotify_url), target: "_blank", rel: "noopener" }, "Spotify") : null)));
+      })),
+      safeUrl(c.url) ? h("p", null, h("a", { href: safeUrl(c.url), target: "_blank", rel: "noopener" }, "Ver a lista completa de 50 canções na Paste")) : null);
+  }
   function blocoMelhores() {
     if (!S.loaded.melhores) return [estado("abrindo os melhores do ano", "A edição especial aparece aqui assim que o arquivo responder.")];
     const eds = [...arr(S.melhores)].sort((a, b) => str(b._id).localeCompare(str(a._id)));
@@ -3776,9 +3804,10 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     const nomeLista = new Map(listas.map((l) => [str(l.id), str(l.nome) || str(l.veiculo)]));
     const partes = [];
     const areas = arr(ed.areas);
-    const publicadas = listas.filter((l) => l.status === "publicada").length;
+    const deDiscos = (l) => l.tipo !== "cancoes";
+    const publicadas = listas.filter((l) => l.status === "publicada" && deDiscos(l)).length;
     partes.push(h("section", { class: "wrap mh-intro", id: "mh-topo" },
-      h("div", { class: "kicker mono" }, `Edição especial · ${str(ed.titulo)} · atualizada em ${fmtDataCurta(ed.atualizado)} · ${publicadas} de ${listas.length} listas publicadas`),
+      h("div", { class: "kicker mono" }, `Edição especial · ${str(ed.titulo)} · atualizada em ${fmtDataCurta(ed.atualizado)} · ${publicadas} de ${listas.filter(deDiscos).length} listas publicadas`),
       h("h2", null, str(ed.manchete || ed.titulo)),
       ed.editorial ? h("p", { class: "lede" }, str(ed.editorial)) : null,
       ed.metodo ? h("p", { class: "mh-met" }, h("b", null, "Como lemos as listas. "), str(ed.metodo)) : null,
@@ -3788,7 +3817,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       h("ul", { class: "mh-placar" }, listas.map((l) => h("li", null,
         h("span", { class: `st ${l.status === "publicada" ? "ok" : "no"}` }, l.status === "publicada" ? `publicada${l.data ? " · " + fmtDataCurta(l.data) : ""}` : "aguardando"), h("br"),
         safeUrl(l.url) ? h("a", { href: safeUrl(l.url), target: "_blank", rel: "noopener" }, str(l.nome)) : h("b", null, str(l.nome)),
-        h("span", { class: "mh-met" }, ` · ${[l.area_rot, l.pais].map(str).filter(Boolean).join(" · ")}`))))));
+        h("span", { class: "mh-met" }, ` · ${[l.area_rot, l.pais].map(str).filter(Boolean).join(" · ")}${l.tipo === "cancoes" ? " · canções, fora da pontuação de discos" : ""}`))))));
     areas.forEach((a, i) => {
       const obras = arr(a.obras);
       const corpo = [];
@@ -3813,6 +3842,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
           a.id === "musica" ? linksMelhores(o) : null)))));
       if (arr(a.temas).length) corpo.push(h("div", { class: "mh-temas" }, arr(a.temas).map((t) => h("article", null,
         h("div", { class: "kicker mono" }, "Tema do ano"), h("h4", null, str(t.titulo)), arr(t.texto).map((p) => h("p", null, str(p)))))));
+      if (a.cancoes && arr(a.cancoes.itens).length) corpo.push(blocoCancoes(a.cancoes, a.obras));
       const ls = listas.filter((l) => l.area === a.id && arr(l.top).length);
       if (ls.length) corpo.push(h("div", { style: "margin-top:24px" }, h("h4", { class: "kicker mono" }, "As listas, uma a uma"), ls.map((l) => h("details", { class: "mh-lista" },
         h("summary", null, `${str(l.nome)} · ${str(l.pais)}${l.criterio ? " · " + str(l.criterio) : ""}`),

@@ -58,6 +58,15 @@ Lista lida por reprodução (Wikipedia, agregador) diz isso. Nada de posição, 
   - Obra que já tem leitura nos mensais (`leituras` com `ref` = id do item) pode reaproveitar o resumo, depois de reabrir o link.
 - Obra que já saiu numa edição mensal pode voltar aqui (é a lista do ano), com texto novo.
 
+## Listas de canções
+Lista de canções (ex.: Paste, The 50 Best Songs of 2026) não é de álbuns e não soma pontos no consenso. Registre em `listas`
+com `"tipo": "cancoes"` (mais `ranqueada`, `top` com `chave` = slug do título + "--" + slug do artista); `tools/melhores.py`
+ignora essas listas, e o ranking de discos tem de ficar idêntico (rode antes e depois). As canções de destaque ficam em
+`areas[musica].cancoes` = { titulo, lista (id), nota, url, itens: [ { pos, titulo, autor, chave, texto, spotify_id, spotify_url
+(faixa conferida no conector Spotify; sem faixa confirmada, sem campo), disco_na_edicao: { obra, posicao } quando a canção é de
+disco que está no top da edição ] }. A página mostra a subseção depois dos temas da área, com busca no YouTube Music. Cite
+`metodo` e `fontes`: a lista de canções está fora da pontuação.
+
 ## Cada rodada
 1. `git pull`; exporte `melhores` (ArtifactData list, out_dir) e leia a versão atual.
 2. Para cada lista "aguardando", veja se saiu (e se a "publicada" ganhou atualização). Levante os 20 primeiros com

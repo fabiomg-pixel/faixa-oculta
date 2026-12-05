@@ -3,7 +3,8 @@
 uso: python3 -I tools/melhores.py <listas.json> [<listas.json> ...] [--top N] [--saida ranking.json]
 
 Cada arquivo traz {"listas": [{id, area, status, top: [{pos, titulo, autor, chave}]}]}.
-Só entram listas com status "publicada". A mesma obra em listas diferentes precisa da mesma "chave"
+Só entram listas com status "publicada" e que não tenham "tipo": "cancoes" (listas de canções, como a da Paste,
+são registradas no documento mas ficam fora da pontuação de álbuns). A mesma obra em listas diferentes precisa da mesma "chave"
 (slug do título + "--" + slug do autor; o script também junta chaves iguais depois de normalizar).
 
 Pontuação (simples e explícita, para o texto "Como lemos as listas"):
@@ -47,7 +48,7 @@ def main():
         listas += json.load(open(f, encoding="utf-8")).get("listas", [])
     por_area = {}
     for l in listas:
-        if l.get("status") != "publicada":
+        if l.get("status") != "publicada" or l.get("tipo") == "cancoes":
             continue
         area = por_area.setdefault(l.get("area"), {})
         for t in l.get("top", []):
@@ -64,7 +65,7 @@ def main():
         for o in r:
             o["n_listas"] = len(o["listas"])
         out[area] = r
-        print(f"== {area}: {len(r)} obras em {sum(1 for l in listas if l.get('area') == area and l.get('status') == 'publicada')} listas")
+        print(f"== {area}: {len(r)} obras em {sum(1 for l in listas if l.get('area') == area and l.get('status') == 'publicada' and l.get('tipo') != 'cancoes')} listas")
         for n, o in enumerate(r[:top], 1):
             ls = ", ".join(f"{x['lista']}{' ' + str(x['pos']) + 'º' if x.get('pos') else ''}" for x in o["listas"])
             print(f"{n:2d}. {o['pontos']:3d} pts  {o['titulo']} ({o['autor']})  [{ls}]")
