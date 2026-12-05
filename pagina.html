@@ -3647,6 +3647,15 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     return out;
   }
   // Special edition: the year's best, built from critics' lists (collection "melhores", one doc per year).
+  // Melhores do ano: a obra de música usa os mesmos campos das edições mensais (youtube_list, spotify_id, spotify_url).
+  const discoMelhores = (o) => ({ artista: o.autor, album: o.titulo, titulo: o.titulo, capa: o.capa, youtube_list: o.youtube_list, spotify_id: o.spotify_id, spotify_url: o.spotify_url });
+  function linksMelhores(o) {
+    const a = discoMelhores(o);
+    const q = encodeURIComponent(`${str(a.artista)} ${str(a.album)}`.trim());
+    return h("div", { class: "links" },
+      h("a", { href: ytLista(a) ? `https://music.youtube.com/playlist?list=${ytLista(a)}` : `https://music.youtube.com/search?q=${q}`, target: "_blank", rel: "noopener" }, "YT Music"),
+      h("a", { href: safeUrl(a.spotify_url) || `https://open.spotify.com/search/${q}`, target: "_blank", rel: "noopener" }, "Spotify"));
+  }
   function blocoMelhores() {
     if (!S.loaded.melhores) return [estado("abrindo os melhores do ano", "A edição especial aparece aqui assim que o arquivo responder.")];
     const eds = [...arr(S.melhores)].sort((a, b) => str(b._id).localeCompare(str(a._id)));
@@ -3686,8 +3695,10 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
             arr(o.resenha).map((p) => h("p", null, str(p))),
             o.recepcao ? h("p", { class: "rec" }, str(o.recepcao)) : null) : null,
           h("div", { class: "acts" }, botaoTrailer(o), botaoStremio(o),
-            safeUrl(o.ouvir) ? h("a", { href: safeUrl(o.ouvir), target: "_blank", rel: "noopener" }, "Ouvir") : null,
-            safeUrl(o.fonte) ? h("a", { href: safeUrl(o.fonte), target: "_blank", rel: "noopener" }, "Fonte") : null))))));
+            a.id === "musica" ? botaoOuvir(discoMelhores(o)) : null,
+            safeUrl(o.ouvir) ? h("a", { href: safeUrl(o.ouvir), target: "_blank", rel: "noopener" }, a.id === "musica" ? "Bandcamp" : "Ouvir") : null,
+            safeUrl(o.fonte) ? h("a", { href: safeUrl(o.fonte), target: "_blank", rel: "noopener" }, "Fonte") : null),
+          a.id === "musica" ? linksMelhores(o) : null)))));
       if (arr(a.temas).length) corpo.push(h("div", { class: "mh-temas" }, arr(a.temas).map((t) => h("article", null,
         h("div", { class: "kicker mono" }, "Tema do ano"), h("h4", null, str(t.titulo)), arr(t.texto).map((p) => h("p", null, str(p)))))));
       const ls = listas.filter((l) => l.area === a.id && arr(l.top).length);

@@ -26,7 +26,8 @@ Lista lida por reprodução (Wikipedia, agregador) diz isso. Nada de posição, 
                             "listas": [ { "lista", "pos" } ], "texto": "1 ou 2 frases", "olho",
                             "resenha": ["3 parágrafos, 150 a 220 palavras: o que é, por que a crítica premiou, o que observar"],
                             "recepcao": "posições e crítica com nomes", "onde": "onde ouvir/ver/ler no Brasil",
-                            "fonte", "ouvir", "imdb", "trailer_url" } ],
+                            "fonte", "ouvir", "imdb", "trailer_url",
+                            "spotify_id", "spotify_url", "youtube_list" } ],
                "temas": [ { "titulo", "texto": ["2 ou 3 parágrafos"] } ] } ],
   "temas": [ { "titulo", "texto": [] } ],
   "fontes": [ { "fonte", "url" } ] }
@@ -36,6 +37,11 @@ Lista lida por reprodução (Wikipedia, agregador) diz isso. Nada de posição, 
 - `temas` de área: 2 a 3 análises do que as listas mostram (tendências, países, gêneros, divergência entre a crítica
   brasileira e a estrangeira). `temas` gerais: 1 a 3 que atravessam as áreas.
 - Capas: `tools/capas_obras.py` para filmes e livros; iTunes para discos (REVISTA.md §1). Sem capa confirmada, sem campo.
+- Links de disco (só `areas[musica]`): os mesmos campos das edições mensais (REVISTA.md §1). `spotify_id` (22 caracteres) e
+  `spotify_url` pelo conector Spotify (search, só álbum do mesmo artista e título); `youtube_list` (playlist `OLAK5uy_` do
+  álbum, conferida com o oEmbed do YouTube). Só entra o que for conferido. O site mostra "Ouvir aqui" (YouTube Music primeiro,
+  Spotify de reserva), os links "YT Music" (busca no YouTube Music quando falta `youtube_list`) e "Spotify", e mantém `ouvir`
+  (Bandcamp) como "Bandcamp".
 - Obra que já saiu numa edição mensal pode voltar aqui (é a lista do ano), com texto novo.
 
 ## Cada rodada
