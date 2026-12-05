@@ -27,7 +27,10 @@ Lista lida por reprodução (Wikipedia, agregador) diz isso. Nada de posição, 
                             "resenha": ["3 parágrafos, 150 a 220 palavras: o que é, por que a crítica premiou, o que observar"],
                             "recepcao": "posições e crítica com nomes", "onde": "onde ouvir/ver/ler no Brasil",
                             "fonte", "ouvir", "imdb", "trailer_url",
-                            "spotify_id", "spotify_url", "youtube_list" } ],
+                            "spotify_id", "spotify_url", "youtube_list",
+                            "painel": { "notas": [ { "fonte", "nota", "url", "via" } ],
+                                        "resenhas": [ { "fonte", "autor", "titulo", "data", "nota", "url", "resumo", "citacao" } ],
+                                        "aprofundar": [ { "tipo", "titulo", "fonte", "autor", "data", "url" } ] } } ],
                "temas": [ { "titulo", "texto": ["2 ou 3 parágrafos"] } ] } ],
   "temas": [ { "titulo", "texto": [] } ],
   "fontes": [ { "fonte", "url" } ] }
@@ -42,6 +45,17 @@ Lista lida por reprodução (Wikipedia, agregador) diz isso. Nada de posição, 
   álbum, conferida com o oEmbed do YouTube). Só entra o que for conferido. O site mostra "Ouvir aqui" (YouTube Music primeiro,
   Spotify de reserva), os links "YT Music" (busca no YouTube Music quando falta `youtube_list`) e "Spotify", e mantém `ouvir`
   (Bandcamp) como "Bandcamp".
+- `painel` (toda obra de `obras`, nas três áreas; a página mostra como "Crítica e aprofundamento", recolhível). Os campos são os
+  dos mensais: `resenhas` = as leituras de `tools/LEITURAS.md` (`fonte`, `autor`, `titulo`, `data`, `nota`, `url`, `resumo`
+  [uma frase de paráfrase do argumento], `citacao` [menos de 15 palavras]); `aprofundar` = o de `semanas` (`tipo`, `titulo`, `url`,
+  mais `fonte`, `autor`, `data`). Metas por obra: 3 a 6 `notas` (veículo, nota como publicada, link; agregadores como Metacritic e
+  Rotten Tomatoes quando houver), 3 a 5 `resenhas` de veículos diferentes (inclua os brasileiros quando houver) e 2 a 4 matérias
+  de `aprofundar` (entrevista, ensaio, reportagem, podcast).
+  - Todo fato, nota e link vêm de página aberta na rodada. Bloqueio (403, captcha, "Client Challenge", paywall, redirecionamento
+    para tollbit) = outra fonte; sem User-Agent falso. Nota que só se leu num agregador ou na Wikipédia entra com `via`
+    ("Wikipédia", "Book Marks") e o `url` da página que abriu, nunca o link da fonte original que não abriu.
+  - Livro e disco sem nota numérica: use a classificação do Book Marks (Rave/Positive/Mixed/Pan) com `via`, ou deixe `notas` vazio.
+  - Obra que já tem leitura nos mensais (`leituras` com `ref` = id do item) pode reaproveitar o resumo, depois de reabrir o link.
 - Obra que já saiu numa edição mensal pode voltar aqui (é a lista do ano), com texto novo.
 
 ## Cada rodada
@@ -51,6 +65,8 @@ Lista lida por reprodução (Wikipedia, agregador) diz isso. Nada de posição, 
 3. `python3 -I tools/melhores.py listas_*.json --top 15 --saida ranking.json` dá o consenso por área.
 4. Escreva ou atualize as obras do top 10 de cada área (só as novas ou as que mudaram de posição precisam de texto novo),
    os temas e o editorial. Pontuação e listas usadas vão em `metodo`.
+   Toda obra nova no top (ou que entrou depois do painel) ganha `painel` (veja acima); obra que já tem painel só precisa de
+   nova checagem dos links quando a rodada for a última de dezembro.
 5. Grave com ArtifactData "set" (if_version da versão lida), suba capas novas e publique pelo `tools/PUBLICAR.md`,
    exportando também a coleção `melhores`. Commit "Melhores de 2026: <o que entrou>".
 6. Relatório curto: listas novas, mudanças no topo, o que ficou sem confirmação, hash do commit.

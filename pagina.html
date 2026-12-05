@@ -178,6 +178,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .mh-obra .quem { color: var(--muted); margin: 0 0 6px; }
 .mh-chips { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 4px 0 8px; }
 .mh-chips span { font: 500 11px var(--f-mono); border: 1px solid var(--rule, #ccc); border-radius: 4px; padding: 1px 6px; }
+.mh-painel { margin-top: 10px; }
+.mh-painel h5 { font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 0 6px; }
+.mh-notas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 6px 16px; }
+.mh-notas li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: var(--fs-s); border-top: 1px solid var(--rule); padding-top: 6px; }
+.mh-notas a, .mh-notas .tt { font-weight: 600; color: var(--ink); }
+.mh-notas small { color: var(--muted); font: 500 11px var(--f-mono); }
+.mh-painel .lc-grid { margin-top: 8px; }
 .mh-obra details summary, .mh-lista summary { cursor: pointer; font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--sec); }
 .mh-obra details p { margin: 8px 0 0; line-height: 1.55; }
 .mh-temas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-3); margin-top: var(--sp-4); }
@@ -3656,6 +3663,23 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       h("a", { href: ytLista(a) ? `https://music.youtube.com/playlist?list=${ytLista(a)}` : `https://music.youtube.com/search?q=${q}`, target: "_blank", rel: "noopener" }, "YT Music"),
       h("a", { href: safeUrl(a.spotify_url) || `https://open.spotify.com/search/${q}`, target: "_blank", rel: "noopener" }, "Spotify"));
   }
+  // Painel por obra dos Melhores do ano: notas da crítica, resenhas resumidas (mesmos campos das leituras dos
+  // mensais: fonte, autor, titulo, data, nota, resumo, citacao, url) e matérias para se aprofundar (como `aprofundar` das semanas).
+  function painelObra(o) {
+    const p = o && o.painel;
+    if (!p) return null;
+    const notas = arr(p.notas), resenhas = arr(p.resenhas), mais = arr(p.aprofundar);
+    if (!notas.length && !resenhas.length && !mais.length) return null;
+    const cont = [notas.length ? `${notas.length} ${notas.length === 1 ? "nota" : "notas"}` : "", resenhas.length ? `${resenhas.length} ${resenhas.length === 1 ? "resenha" : "resenhas"}` : "", mais.length ? `${mais.length} ${mais.length === 1 ? "matéria" : "matérias"}` : ""].filter(Boolean).join(" · ");
+    return h("details", { class: "mh-painel" }, h("summary", null, `Crítica e aprofundamento · ${cont}`),
+      notas.length ? [h("h5", null, "Notas da crítica"), h("ul", { class: "mh-notas" }, notas.map((n) => h("li", null,
+        linkExt(n.url, str(n.fonte)), h("span", { class: "lt-nota" }, str(n.nota)), n.via ? h("small", null, `via ${str(n.via)}`) : null)))] : null,
+      resenhas.length ? [h("h5", null, "O que a crítica disse"), h("div", { class: "lc-grid" }, resenhas.map((r) => h("article", { class: "lc" }, ...corpoLeitura({ ...r, resumo: Array.isArray(r.resumo) ? r.resumo : [r.resumo] }, true))))] : null,
+      mais.length ? [h("h5", null, "Para se aprofundar"), h("ul", { class: "estante" }, mais.map((a) => h("li", null,
+        h("span", { class: "tp" }, str(a.tipo)), linkExt(a.url, str(a.titulo)),
+        h("small", null, [str(a.fonte), str(a.autor), a.data ? fmtDataCurta(a.data) : ""].filter(Boolean).join(" · ")))))] : null,
+      h("p", { class: "mh-met" }, "Resumos da Faixa Oculta, em paráfrase, com o link para cada texto original."));
+  }
   function blocoMelhores() {
     if (!S.loaded.melhores) return [estado("abrindo os melhores do ano", "A edição especial aparece aqui assim que o arquivo responder.")];
     const eds = [...arr(S.melhores)].sort((a, b) => str(b._id).localeCompare(str(a._id)));
@@ -3694,6 +3718,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
           arr(o.resenha).length || o.recepcao ? h("details", null, h("summary", null, "Ler a análise"),
             arr(o.resenha).map((p) => h("p", null, str(p))),
             o.recepcao ? h("p", { class: "rec" }, str(o.recepcao)) : null) : null,
+          painelObra(o),
           h("div", { class: "acts" }, botaoTrailer(o), botaoStremio(o),
             a.id === "musica" ? botaoOuvir(discoMelhores(o)) : null,
             safeUrl(o.ouvir) ? h("a", { href: safeUrl(o.ouvir), target: "_blank", rel: "noopener" }, a.id === "musica" ? "Bandcamp" : "Ouvir") : null,
