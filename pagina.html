@@ -267,6 +267,22 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .agenda .txt { margin: 0 0 var(--sp-1); font-size: var(--fs-m); max-width: 62ch; }
 .pill { display: inline-block; border: var(--bw) solid var(--sec); color: var(--sec); border-radius: var(--pill); padding: 1px 8px; font: 500 var(--fs-xs) var(--f-mono); text-transform: uppercase; letter-spacing: .04em; }
 
+
+/* Página da obra (sob demanda) */
+.ob-bt { font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 3px 10px; cursor: pointer; text-decoration: none; display: inline-block; }
+.ob-bt:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.ob-bt:disabled { opacity: .6; cursor: default; }
+.ob-nota { font: 500 11px var(--f-mono); color: var(--muted); }
+.ob-pg { padding-block: var(--sp-3) var(--sp-4); max-width: 760px; }
+.ob-pg h2 { margin: 8px 0 4px; font: 900 clamp(34px, 7vw, 64px)/.9 var(--f-display); font-stretch: 62%; text-transform: lowercase; text-wrap: balance; }
+.ob-pg .quem { color: var(--muted); margin: 0 0 var(--sp-3); }
+.ob-pg .lede { font-size: var(--fs-lede); line-height: 1.5; margin: 0 0 var(--sp-3); }
+.ob-pg section { border-top: var(--bw-rule) solid var(--ink); margin-top: var(--sp-4); padding-top: var(--sp-2); }
+.ob-pg h3 { margin: 0 0 var(--sp-2); font: 900 var(--fs-d4)/1 var(--f-display); font-stretch: 62%; text-transform: lowercase; }
+.ob-pg p { font-size: var(--fs-m); line-height: 1.6; margin: 0 0 .85em; }
+.ob-pg ul { padding-left: 1.1em; }
+.ob-pg li { margin-bottom: .4em; line-height: 1.5; }
+.ob-capa { width: 160px; margin-bottom: var(--sp-2); }
 /* Tabs */
 .abas { padding-block: 10px 0 !important; gap: 4px 22px !important; border-bottom: 1px solid var(--rule); }
 .aba { all: unset; cursor: pointer; flex: none; font: 900 26px/1 var(--f-display); font-stretch: 62%; text-transform: lowercase; padding: 4px 0 9px; color: var(--muted); border-bottom: 4px solid transparent; display: inline-flex; gap: 7px; align-items: center; }
@@ -1434,8 +1450,8 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       busca: (q) => [["Amazon", `https://www.amazon.com.br/s?k=${q}`], ["Google Play Livros", `https://play.google.com/store/search?q=${q}&c=books`], ["Estante Virtual", `https://www.estantevirtual.com.br/busca?q=${q}`], ["Goodreads", `https://www.goodreads.com/search?q=${q}`]],
     },
   };
-  const COLS_REV = ["cine_edicoes", "cine_itens", "cine_guias", "livro_edicoes", "livro_itens", "livro_guias", "leituras", "melhores"];
-  const S = { db: null, uid: null, edicoes: [], itens: [], guias: [], semanas: [], cultura: [], dias: [], cine_edicoes: [], cine_itens: [], cine_guias: [], livro_edicoes: [], livro_itens: [], livro_guias: [], leituras: [], melhores: [], selRev: {}, agenda: null, agQuando: "mes", agOnde: "todos", agTipo: "todos", agQ: "", agAbertos: {}, agRasc: {}, agNota: null, agDispOpen: false, agInfo: {}, agPlInfo: false, agArtistas: {}, agArtistasYT: {}, comentarios: {}, marcasEm: {}, idasMod: {}, idasDel: {}, notasNovas: [], fIda: { ano: String(new Date().getFullYear()), tipo: "todos" }, notaMsg: "", loaded: {}, marcas: {}, aval: {}, avalEm: {}, sel: null, selSem: null, selDia: null, aba: "hoje", filtro: "tudo", podeMarcar: false, falhou: false, noticiasSalvas: {}, filtroSalvas: false, visao: "nacional" };
+  const COLS_REV = ["cine_edicoes", "cine_itens", "cine_guias", "livro_edicoes", "livro_itens", "livro_guias", "leituras", "melhores", "obras"];
+  const S = { db: null, uid: null, edicoes: [], itens: [], guias: [], semanas: [], cultura: [], dias: [], cine_edicoes: [], cine_itens: [], cine_guias: [], livro_edicoes: [], livro_itens: [], livro_guias: [], leituras: [], melhores: [], obras: [], obraAberta: null, obraMsg: {}, obraBusy: {}, selRev: {}, agenda: null, agQuando: "mes", agOnde: "todos", agTipo: "todos", agQ: "", agAbertos: {}, agRasc: {}, agNota: null, agDispOpen: false, agInfo: {}, agPlInfo: false, agArtistas: {}, agArtistasYT: {}, comentarios: {}, marcasEm: {}, idasMod: {}, idasDel: {}, notasNovas: [], fIda: { ano: String(new Date().getFullYear()), tipo: "todos" }, notaMsg: "", loaded: {}, marcas: {}, aval: {}, avalEm: {}, sel: null, selSem: null, selDia: null, aba: "hoje", filtro: "tudo", podeMarcar: false, falhou: false, noticiasSalvas: {}, filtroSalvas: false, visao: "nacional" };
   const ABAS = [["hoje", "hoje"], ["noticias", "semana"], ["musica", "música"], ["filmes", "filmes"], ["livros", "livros"], ["melhores", "melhores do ano"], ["agenda", "agenda"], ["arquivo", "arquivo"]];
   const DSEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
 
@@ -2397,7 +2413,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     try { if (location.hash && location.hash.slice(1) !== k) history.replaceState(null, "", `#${k}`); } catch (e) {}
   }
   function trocarAba(k) {
-    S.aba = k;
+    S.aba = k; S.obraAberta = null;
     try { localStorage.setItem("fo-aba", k); } catch (e) {}
     hashAba(k);
     // From a link inside the page, land on the new tab's button rather than a random spot in the new content.
@@ -3680,6 +3696,64 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
         h("small", null, [str(a.fonte), str(a.autor), a.data ? fmtDataCurta(a.data) : ""].filter(Boolean).join(" · ")))))] : null,
       h("p", { class: "mh-met" }, "Resumos da Faixa Oculta, em paráfrase, com o link para cada texto original."));
   }
+  // ---------- Página da obra, criada sob demanda (coleção "obras", um documento por obra; id = chave normalizada) ----------
+  const URL_ARTEFATO = "https://claude.ai/artifact/955jruTrT56VTc12DpqiPS";
+  const ROTINA_OBRAS = "trig_01TYuckSR2iLrUusQXDmsdEV";
+  const idObra = (chave) => str(chave).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9_\-.~:@+]+/g, "-").replace(/^[.\-]+|-+$/g, "").slice(0, 200);
+  const docObra = (id) => arr(S.obras).find((d) => d._id === id) || null;
+  async function pedirObra(o, areaId) {
+    const id = idObra(o.chave);
+    if (!id || !S.db || S.obraBusy[id]) return;
+    S.obraBusy[id] = true; S.obraMsg[id] = "Encomendando…"; render();
+    try {
+      const ref = S.db.doc(`obras/${id}`);
+      const atual = await ref.get();
+      if (!atual.exists) await ref.set({ estado: "pedido", chave: str(o.chave), area: str(areaId), titulo: str(o.titulo), autor: str(o.autor), pedido_em: new Date().toISOString() });
+      S.obraMsg[id] = "Página encomendada; fica pronta em alguns minutos (ou até a rodada diária).";
+      render();
+      // Disparo imediato da rotina, se o conector estiver disponível; se não, a rodada diária (13h07) resolve.
+      try {
+        const mcp = await window.claude.use("mcp");
+        if (mcp && !atual.exists) await mcp.callTool("Claude Code Remote", "fire_trigger", { trigger_id: ROTINA_OBRAS, text: `chave: ${id}` });
+      } catch (e) {}
+    } catch (e) {
+      S.obraMsg[id] = "Não consegui registrar o pedido agora. Tente de novo em instantes.";
+    }
+    S.obraBusy[id] = false; render();
+  }
+  function botaoPaginaObra(o, areaId) {
+    const id = idObra(o.chave);
+    if (!id) return null;
+    const d = docObra(id), msg = S.obraMsg[id];
+    if (d && d.estado === "pronta") return h("a", { class: "ob-bt", href: `#obra/${encodeURIComponent(id)}` }, "Página da obra");
+    if (d || (msg && !S.obraBusy[id] && /encomendada/.test(msg))) return h("span", { class: "ob-nota" }, msg && /encomendada/.test(msg) ? msg : "Página em preparo");
+    if (!S.db) return h("a", { class: "ob-bt", href: URL_ARTEFATO, target: "_blank", rel: "noopener" }, "Peça a página no artefato");
+    return h("span", { class: "ob-pedir" },
+      h("button", { class: "ob-bt", type: "button", disabled: S.obraBusy[id] ? "" : null, onclick: () => pedirObra(o, areaId) }, "Página da obra"),
+      msg ? h("span", { class: "ob-nota" }, " " + msg) : null);
+  }
+  function blocoObra() {
+    const id = S.obraAberta;
+    const voltar = h("button", { class: "ob-bt", type: "button", onclick: () => { location.hash = "melhores"; } }, "← Melhores do ano");
+    if (!S.loaded.obras) return [h("section", { class: "wrap ob-pg" }, voltar, estado("abrindo a página", "A página da obra aparece aqui assim que o arquivo responder."))];
+    const d = docObra(id);
+    if (!d || d.estado !== "pronta") return [h("section", { class: "wrap ob-pg" }, voltar,
+      h("h2", null, d ? str(d.titulo) : "página não encontrada"),
+      h("p", { class: "quem" }, d ? "Página em preparo. Volte em alguns minutos." : "Esta obra ainda não tem página. Peça pelo botão “Página da obra” na lista."))];
+    const c = d.conteudo && typeof d.conteudo === "object" ? d.conteudo : {};
+    const obra = arr(S.melhores).flatMap((e) => arr(e.areas).flatMap((a) => arr(a.obras))).find((o) => idObra(o.chave) === id);
+    return [h("article", { class: "wrap ob-pg" }, voltar,
+      h("div", { class: "kicker mono", style: "margin-top:16px" }, `${str(d.area)} · página atualizada em ${fmtDataCurta(d.atualizado)}`),
+      h("h2", null, str(d.titulo)),
+      h("p", { class: "quem" }, [d.autor, obra && obra.ano, obra && obra.pais].map(str).filter(Boolean).join(" · ")),
+      obra ? h("div", { class: "ob-capa" }, capaObra(obra)) : null,
+      c.linha_fina ? h("p", { class: "lede" }, str(c.linha_fina)) : null,
+      arr(c.secoes).map((sc) => h("section", null,
+        h("h3", null, str(sc.titulo)),
+        arr(sc.texto).map((p) => h("p", null, str(p))),
+        arr(sc.links).length ? h("ul", null, arr(sc.links).map((l) => h("li", null, linkExt(l.url, str(l.titulo)), l.fonte ? h("small", { class: "mh-met" }, ` · ${str(l.fonte)}`) : null))) : null)),
+      h("p", { class: "mh-met" }, "Página criada sob demanda pela Faixa Oculta, com fontes lidas; links para os textos originais."))];
+  }
   function blocoMelhores() {
     if (!S.loaded.melhores) return [estado("abrindo os melhores do ano", "A edição especial aparece aqui assim que o arquivo responder.")];
     const eds = [...arr(S.melhores)].sort((a, b) => str(b._id).localeCompare(str(a._id)));
@@ -3719,7 +3793,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
             arr(o.resenha).map((p) => h("p", null, str(p))),
             o.recepcao ? h("p", { class: "rec" }, str(o.recepcao)) : null) : null,
           painelObra(o),
-          h("div", { class: "acts" }, botaoTrailer(o), botaoStremio(o),
+          h("div", { class: "acts" }, botaoPaginaObra(o, a.id), botaoTrailer(o), botaoStremio(o),
             a.id === "musica" ? botaoOuvir(discoMelhores(o)) : null,
             safeUrl(o.ouvir) ? h("a", { href: safeUrl(o.ouvir), target: "_blank", rel: "noopener" }, a.id === "musica" ? "Bandcamp" : "Ouvir") : null,
             safeUrl(o.fonte) ? h("a", { href: safeUrl(o.fonte), target: "_blank", rel: "noopener" }, "Fonte") : null),
@@ -3962,9 +4036,9 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       document.getElementById("edsel-wrap").hidden = true;
       const s = semanaAtual();
       const dd = diaAtual();
-      document.getElementById("edline").textContent = S.aba === "hoje" && dd ? `Boletim de ${rotuloBoletim(dd)}` : S.aba === "agenda" ? "Agenda do Rio" : S.aba === "arquivo" ? "Arquivo" : S.aba === "melhores" ? "Melhores do ano"
+      document.getElementById("edline").textContent = S.aba === "hoje" && dd ? `Boletim de ${rotuloBoletim(dd)}` : S.aba === "agenda" ? "Agenda do Rio" : S.aba === "arquivo" ? "Arquivo" : S.aba === "melhores" ? (S.obraAberta ? "Página da obra" : "Melhores do ano")
         : (S.aba === "noticias" || S.aba === "temas") && s ? `Semana de ${fmtPeriodo(s.inicio, s.fim)}` : "Edição do mês";
-      const partes = S.aba === "hoje" ? blocoHoje() : S.aba === "agenda" ? blocoAgenda() : S.aba === "arquivo" ? blocoArquivo() : S.aba === "melhores" ? blocoMelhores() : S.aba === "noticias" ? blocoNoticias() : S.aba === "temas" ? blocoTemas()
+      const partes = S.obraAberta ? blocoObra() : S.aba === "hoje" ? blocoHoje() : S.aba === "agenda" ? blocoAgenda() : S.aba === "arquivo" ? blocoArquivo() : S.aba === "melhores" ? blocoMelhores() : S.aba === "noticias" ? blocoNoticias() : S.aba === "temas" ? blocoTemas()
         : S.aba === "filmes" ? blocoRevista(REVISTAS.cinema, () => blocoCultura(["filme", "serie"], "filmes e séries", "Poucos e curtos, para caber na semana.", ["Quero ver", "Vi"]))
         : blocoRevista(REVISTAS.livros, () => blocoCultura(["livro"], "livros", "Livros curtos, de ficção e não ficção.", ["Quero ler", "Li"]));
       main.append(...partes.filter(Boolean));
@@ -4265,6 +4339,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
   }
 
   try { const f = localStorage.getItem("fo-filtro"); if (f) S.filtro = f; const a = localStorage.getItem("fo-aba"); if (ABAS.some(([k]) => k === a)) S.aba = a; } catch (e) {}
+  try { const ho = decodeURIComponent(location.hash.slice(1)); if (ho.startsWith("obra/")) { S.obraAberta = ho.slice(5); S.aba = "melhores"; S.hashLido = true; } } catch (e) {}
   try { let hsh = location.hash.slice(1); if (hsh === "temas") hsh = "noticias"; if (ABAS.some(([k]) => k === hsh)) { S.aba = hsh; S.hashLido = true; } } catch (e) {}
   renderAbas();
   document.getElementById("dlg-ida").addEventListener("close", aposFecharEditor);
@@ -4273,7 +4348,11 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dlg.open) { e.preventDefault(); fecharLeitura(); } });
   let colsAgora = nColsAgenda();
   window.addEventListener("resize", () => { const n = nColsAgenda(); if (n !== colsAgora) { colsAgora = n; if (S.aba === "agenda") render(); } });
-  window.addEventListener("hashchange", () => { let k = location.hash.slice(1); if (k === "temas") k = "noticias"; if (k !== S.aba && ABAS.some(([a]) => a === k)) { if (S.aberto) fecharLeitura(); trocarAba(k); } });
+  window.addEventListener("hashchange", () => {
+    let ho = ""; try { ho = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    if (ho.startsWith("obra/")) { if (S.aberto) fecharLeitura(); S.obraAberta = ho.slice(5); S.aba = "melhores"; render(); window.scrollTo(0, 0); return; }
+    if (S.obraAberta) { S.obraAberta = null; if (ABAS.some(([a]) => a === ho)) { trocarAba(ho); return; } render(); return; }
+    let k = location.hash.slice(1); if (k === "temas") k = "noticias"; if (k !== S.aba && ABAS.some(([a]) => a === k)) { if (S.aberto) fecharLeitura(); trocarAba(k); } });
   document.getElementById("dock-fechar").addEventListener("click", () => { pararFila(); tocando.url = null; document.getElementById("dock-frame").replaceChildren(); desenharPlayer(); render(); });
   document.getElementById("dock-ant").addEventListener("click", () => proxFila(-1));
   document.getElementById("dock-prox").addEventListener("click", () => proxFila(1));

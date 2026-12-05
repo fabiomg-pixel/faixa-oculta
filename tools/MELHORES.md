@@ -70,3 +70,5 @@ Lista lida por reprodução (Wikipedia, agregador) diz isso. Nada de posição, 
 5. Grave com ArtifactData "set" (if_version da versão lida), suba capas novas e publique pelo `tools/PUBLICAR.md`,
    exportando também a coleção `melhores`. Commit "Melhores de 2026: <o que entrou>".
 6. Relatório curto: listas novas, mudanças no topo, o que ficou sem confirmação, hash do commit.
+
+Páginas por obra (botão "Página da obra", criadas sob demanda): roteiro em `tools/OBRA.md`.
