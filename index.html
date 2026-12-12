@@ -40,8 +40,8 @@
   --backdrop: rgba(22, 20, 18, .55); --shadow: rgba(0, 0, 0, .32); --shadow-2: rgba(0, 0, 0, .18);
   /* Agenda types: printing inks as fills (white text) and as lines/text (--tl-*) */
   --on-t: #FFFFFF;
-  --t-musica: #9A3B26; --t-cinema: #2F4F6F; --t-artes: #8C6420; --t-teatro: #6B2E3A; --t-festival: #3E5F4A; --t-livros: #6E4B2A; --t-outros: #4F4A66;
-  --tl-musica: #9A3B26; --tl-cinema: #2F4F6F; --tl-artes: #8C6420; --tl-teatro: #6B2E3A; --tl-festival: #3E5F4A; --tl-livros: #6E4B2A; --tl-outros: #4F4A66;
+  --t-musica: #9A3B26; --t-cinema: #2F4F6F; --t-artes: #8C6420; --t-teatro: #6B2E3A; --t-festival: #3E5F4A; --t-erudita: #5B3A6E; --t-livros: #6E4B2A; --t-outros: #4F4A66;
+  --tl-musica: #9A3B26; --tl-cinema: #2F4F6F; --tl-artes: #8C6420; --tl-teatro: #6B2E3A; --tl-festival: #3E5F4A; --tl-erudita: #5B3A6E; --tl-livros: #6E4B2A; --tl-outros: #4F4A66;
   /* Current section (neutral by default: hoje, semana, arquivo) */
   --sec: var(--ink); --sec-f: var(--ink); --on-sec: var(--paper); --sec-d: var(--band-fg);
   /* Type */
@@ -78,8 +78,8 @@
     --ph-glow: rgba(255, 255, 255, .11); --ph-rule: rgba(255, 255, 255, .4);
     --b-fill: rgba(237, 230, 216, .14);
     --backdrop: rgba(0, 0, 0, .6); --shadow: rgba(0, 0, 0, .5); --shadow-2: rgba(0, 0, 0, .3);
-    --t-musica: #8E3A26; --t-cinema: #2C4560; --t-artes: #6E5320; --t-teatro: #5A2832; --t-festival: #34503F; --t-livros: #5E4128; --t-outros: #47425C;
-    --tl-musica: #E0907A; --tl-cinema: #8FB0D2; --tl-artes: #D9AE5B; --tl-teatro: #D08A97; --tl-festival: #8DB89A; --tl-livros: #C9A27E; --tl-outros: #ABA5D4;
+    --t-musica: #8E3A26; --t-cinema: #2C4560; --t-artes: #6E5320; --t-teatro: #5A2832; --t-festival: #34503F; --t-erudita: #4D3060; --t-livros: #5E4128; --t-outros: #47425C;
+    --tl-musica: #E0907A; --tl-cinema: #8FB0D2; --tl-artes: #D9AE5B; --tl-teatro: #D08A97; --tl-festival: #8DB89A; --tl-erudita: #C3A0DA; --tl-livros: #C9A27E; --tl-outros: #ABA5D4;
     --sec: var(--ink); --sec-f: var(--ink); --on-sec: var(--paper); --sec-d: var(--band-fg);
     color-scheme: dark;
   }
@@ -95,8 +95,8 @@
   --ph-glow: rgba(255, 255, 255, .11); --ph-rule: rgba(255, 255, 255, .4);
   --b-fill: rgba(237, 230, 216, .14);
   --backdrop: rgba(0, 0, 0, .6); --shadow: rgba(0, 0, 0, .5); --shadow-2: rgba(0, 0, 0, .3);
-  --t-musica: #8E3A26; --t-cinema: #2C4560; --t-artes: #6E5320; --t-teatro: #5A2832; --t-festival: #34503F; --t-livros: #5E4128; --t-outros: #47425C;
-  --tl-musica: #E0907A; --tl-cinema: #8FB0D2; --tl-artes: #D9AE5B; --tl-teatro: #D08A97; --tl-festival: #8DB89A; --tl-livros: #C9A27E; --tl-outros: #ABA5D4;
+  --t-musica: #8E3A26; --t-cinema: #2C4560; --t-artes: #6E5320; --t-teatro: #5A2832; --t-festival: #34503F; --t-erudita: #4D3060; --t-livros: #5E4128; --t-outros: #47425C;
+  --tl-musica: #E0907A; --tl-cinema: #8FB0D2; --tl-artes: #D9AE5B; --tl-teatro: #D08A97; --tl-festival: #8DB89A; --tl-erudita: #C3A0DA; --tl-livros: #C9A27E; --tl-outros: #ABA5D4;
   --sec: var(--ink); --sec-f: var(--ink); --on-sec: var(--paper); --sec-d: var(--band-fg);
   color-scheme: dark;
 }
@@ -277,6 +277,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .tracks .t-nota { margin: 3px 0 var(--sp-1); font-size: var(--fs-s); color: var(--muted); }
 
 /* Agenda */
+.ag-secao { margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); border-left: var(--bw-rule) solid var(--t-erudita); background: var(--card); font-size: var(--fs-s); max-width: 70ch; }
 .agenda { list-style: none; margin: 0; padding: 0; }
 .agenda li { display: grid; grid-template-columns: 150px 84px minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); padding-block: var(--sp-3); border-top: 1px solid var(--rule); align-items: start; }
 .agenda .quando { font: 900 var(--fs-d4)/.95 var(--f-display); font-stretch: 62%; text-transform: lowercase; }
@@ -1452,6 +1453,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
         series: { titulo: "séries que acabam", sub: "Minisséries e séries limitadas: começo, meio e fim." },
         pop: { titulo: "cultura pop", sub: "O que todo mundo está vendo e merece seu tempo, com leitura crítica." },
         brasil: { titulo: "cinema brasileiro", sub: "Filmes nacionais recentes para ver agora." },
+        anime: { titulo: "anime do mês", sub: "Séries da temporada e filmes de anime no Brasil, com a plataforma conferida." },
         breve: { titulo: "em breve", sub: "Estreias anunciadas para os próximos meses." },
       },
       rot: ["Quero ver", "Vi"], ler: "Ler a crítica", edicaoRot: "Cinema",
@@ -1465,6 +1467,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
         ideias: { titulo: "ideias", sub: "Não ficção curta: ciência, história, sociedade." },
         achados: { titulo: "achados", sub: "Pérolas curtas, clássicos esquecidos e pequenas editoras." },
         pop: { titulo: "cultura pop", sub: "Ficção científica, fantasia, thriller político e os livros de que todo mundo fala, com leitura crítica." },
+        quadrinhos: { titulo: "quadrinhos e mangá", sub: "Graphic novels autorais, HQ brasileira e europeia, alternativo e mangá, fora do mundo dos super-heróis." },
       },
       rot: ["Quero ler", "Li"], ler: "Ler a resenha", edicaoRot: "Livros",
       busca: (q) => [["Amazon", `https://www.amazon.com.br/s?k=${q}`], ["Google Play Livros", `https://play.google.com/store/search?q=${q}&c=books`], ["Estante Virtual", `https://www.estantevirtual.com.br/busca?q=${q}`], ["Goodreads", `https://www.goodreads.com/search?q=${q}`]],
@@ -1667,7 +1670,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
   }
 
   // Missing covers become a typographic sleeve, coloured by kind (disc, film, series, book...).
-  const PH = { filme: ["filme", "cinema"], serie: ["série", "teatro"], documentario: ["documentário", "festival"], ficcao: ["ficção", "livros"], contos: ["contos", "artes"], nao_ficcao: ["não ficção", "outros"] };
+  const PH = { filme: ["filme", "cinema"], serie: ["série", "teatro"], documentario: ["documentário", "festival"], ficcao: ["ficção", "livros"], contos: ["contos", "artes"], nao_ficcao: ["não ficção", "outros"], quadrinhos: ["quadrinhos", "erudita"] };
   function capa(a, cls) {
     const src = safeUrl(a.capa);
     const nome = str(a.exibir_artista || a.artista);
@@ -2478,7 +2481,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
           h("ol", null, o.toc.map((t) => h("li", { class: t.guia ? "g" : null }, h("button", { type: "button", onclick: () => ir(t.id) }, h("span", { "aria-hidden": "true" }, t.n), h("span", null, t.titulo)))))) : null));
   }
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
-  const tipoObra = (a) => ({ filme: "filme", serie: "série", documentario: "documentário", ficcao: "ficção", contos: "contos", nao_ficcao: "não ficção" }[str(a.tipo)] || str(a.genero));
+  const tipoObra = (a) => ({ filme: "filme", serie: "série", documentario: "documentário", ficcao: "ficção", contos: "contos", nao_ficcao: "não ficção", quadrinhos: "quadrinhos" }[str(a.tipo)] || str(a.genero));
   // Books are searched by the Brazilian title (the stores are Brazilian); films by the original one.
   // `downloads` lists free, authorized copies only (public domain, open access, official free release), verified by the routine.
   function linksObra(a, cfg) {
@@ -2615,7 +2618,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
   // Mirrors the Radar dashboard it replaces: search, Quando/Onde/O quê filters, the Radar's score, full cards
   // with picks, sessions and festival days, metrics, "Saber mais" links, artist chips that play in the dock,
   // marks (radar:<key>) and comments (S.comentarios), both synced back to the radar by tools/sync_radar.py.
-  const TIPOS_AG = { cinema: "Cinema", musica: "Música", artes: "Artes visuais", teatro: "Teatro e dança", festival: "Festival", livros: "Livros", outros: "Outros" };
+  const TIPOS_AG = { cinema: "Cinema", musica: "Música", erudita: "Música e arte erudita", artes: "Artes visuais", teatro: "Teatro e dança", festival: "Festival", livros: "Livros", outros: "Outros" };
   const REG_AG = { tijuca: "Grande Tijuca", "zona-sul": "Zona Sul", centro: "Centro", rio: "Rio, outras zonas", "estado-rj": "Estado do RJ", sp: "São Paulo" };
   const PESO_AG = { tijuca: 1, "zona-sul": 1, centro: 0.92, rio: 0.75, "estado-rj": 0.6, sp: 0.5 };
   const ONDE_AG = [["tijuca", "Só Tijuca e Grande Tijuca", ["tijuca"]], ["perto", "Perto: Tijuca, Zona Sul, Centro", ["tijuca", "zona-sul", "centro"]], ["rio", "Cidade do Rio", ["tijuca", "zona-sul", "centro", "rio"]], ["estado", "Estado do RJ", ["estado-rj"]], ["sp", "São Paulo", ["sp"]], ["todos", "Tudo", null]];
@@ -2878,7 +2881,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       return h("div", { class: "ag-refs" }, h("span", { class: "ag-lbl" }, "Saber mais"), agRef("Buscar", AGU.web(q)),
         agRef("Goodreads", `https://www.goodreads.com/search?q=${enc(q)}`), d.local ? agRef("Mapa", AGU.mapa(`${str(d.local)}, ${cid}`)) : null);
     }
-    if (["teatro", "artes", "outros"].includes(ev.tipo)) {
+    if (["teatro", "artes", "outros", "erudita"].includes(ev.tipo)) {
       return h("div", { class: "ag-refs" }, h("span", { class: "ag-lbl" }, "Saber mais"),
         agRef("Buscar", AGU.web(`${str(d.titulo)} ${str(d.local || ev.local)} ${cid}`)), agRef("Vídeos", AGU.yt(`${str(d.titulo)} ${str(d.local)}`)),
         d.local ? agRef("Mapa", AGU.mapa(`${str(d.local)}, ${cid}`)) : null);
@@ -2891,8 +2894,8 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     if (!art && ev.tipo === "musica" && !ev.destaques && !ev.dias && str(ev.titulo).length < 40 && !/[:(]/.test(str(ev.titulo))) art = [ev.titulo];
     const a = linhaArtistas(art); if (a) out.push(a);
     const chips = [], buscar = () => agRef("Buscar", AGU.web(`${str(ev.titulo)} ${cidadeDe(ev)}`));
-    if (["artes", "teatro", "festival", "outros", "livros"].includes(ev.tipo) && !arr(ev.destaques).some((d) => d.refs !== false && d.titulo)) chips.push(buscar());
-    else if (["artes", "festival", "outros", "livros"].includes(ev.tipo)) chips.push(buscar());
+    if (["artes", "teatro", "festival", "outros", "livros", "erudita"].includes(ev.tipo) && !arr(ev.destaques).some((d) => d.refs !== false && d.titulo)) chips.push(buscar());
+    else if (["artes", "festival", "outros", "livros", "erudita"].includes(ev.tipo)) chips.push(buscar());
     const semMapa = ev.mapa === false || (ev.tipo === "cinema" && ev.destaques);
     const loc = typeof ev.mapa === "string" && ev.mapa ? ev.mapa : (ev.local && str(ev.local).length < 80 && !/ e |\bsalas\b|cinemas/i.test(str(ev.local)) ? `${str(ev.local)}, ${str(ev.bairro)}, ${cidadeDe(ev)}` : null);
     if (!semMapa && loc) chips.push(agRef("Mapa", AGU.mapa(loc)));
@@ -3268,6 +3271,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       const conta = h("p", { class: "ag-conta" }, h("b", null, String(ativos.length)), ` ${ativos.length === 1 ? "evento" : "eventos"}`,
         qOn ? ` para “${S.agQ.trim()}”` : ` · ${rotQ.toLowerCase()} · ${S.agOnde === "todos" ? "qualquer lugar" : ((ONDE_AG.find((o) => o[0] === S.agOnde) || [])[1] || "").toLowerCase()}${S.agTipo !== "todos" ? " · " + TIPOS_AG[S.agTipo].toLowerCase() : ""}`,
         h("span", null, " · na ordem do radar"));
+      const notaSecao = S.agTipo === "erudita" && !qOn ? h("p", { class: "ag-secao" }, "Música e arte erudita: concertos de orquestra, música de câmara e coral, ópera, balé e recitais no Rio. Seção pedida por você; o radar ainda não aprendeu seu gosto aqui, então a afinidade vem como média.") : null;
       const lista = ativos.length ? colunasAgenda(ativos)
         : h("p", { class: "vazio" }, qOn ? "Nada no radar com esses termos." : "Nada neste filtro. Amplie “Onde” ou “Quando” para ver mais.");
       const dispensados = disp.length ? h("div", { class: "ag-disp" },
@@ -3275,7 +3279,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
           `${S.agDispOpen ? "Esconder" : "Mostrar"} ${disp.length} ${disp.length === 1 ? "item dispensado" : "itens dispensados"}`),
         S.agDispOpen ? colunasAgenda(disp) : null) : null;
       const pend = qOn ? null : blocoPendentes();
-      const main = h("div", { class: "ag-main" }, pend, conta, lista, dispensados);
+      const main = h("div", { class: "ag-main" }, pend, conta, notaSecao, lista, dispensados);
       return [h("section", { class: "wrap ag-layout" }, rail, main), blocoFomos(), blocoGosto(ag)];
     } finally { AGF = null; }
   }
@@ -3285,7 +3289,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
   // on the site) as idas_mod {id: ida}, idas_del {id: ISO} and notas_novas [{id, texto, em}]; they are merged over the
   // radar copy here, and tools/sync_radar.py copies them into the radar on the next daily sync.
   const MESES_L = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-  const ITEM_ROT = { musica: "Bandas e artistas", festival: "Bandas e artistas", cinema: "Filmes", teatro: "Peças e dança", artes: "Exposições", livros: "Livros e encontros", outros: "Outros" };
+  const ITEM_ROT = { musica: "Bandas e artistas", erudita: "Concertos, ópera e balé", festival: "Bandas e artistas", cinema: "Filmes", teatro: "Peças e dança", artes: "Exposições", livros: "Livros e encontros", outros: "Outros" };
   const isoDe = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const novoItem = (n) => ({ nome: str(n).trim(), viu: true, nota: 0, obs: "" });
   const estrelasTxt = (k) => (k ? h("span", { class: "estrelas", "aria-label": `nota ${k} de 5` }, "★".repeat(k) + "☆".repeat(5 - k)) : null);
