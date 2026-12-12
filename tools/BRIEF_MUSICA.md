@@ -2,6 +2,9 @@
 
 A Faixa Oculta é uma revista musical pessoal, feita para um único leitor: o Fabio, professor e pesquisador no Rio, que ouve muito indie rock e indie folk e é curioso. Cada disco da revista ganha uma página de leitura. Você escreve o texto dessa página.
 
+## Tema do mês e lançamentos (regra a partir da edição de 01/01/2027)
+A edição tem um tema (cena, gênero, artista, época) e uma única seção de lançamentos, a `radar`. Fora dela, o disco entra pelo tema: clássico ou bem analisado pela crítica, de qualquer ano, com a crítica lida e citada pelo nome do veículo ou do crítico (Pitchfork, Guardian, Rolling Stone Brasil, livros de referência). Disco novo fora da `radar` só entra se conversar com o tema, e a resenha diz isso. Em disco de `radar`, a ponte com o gosto do leitor manda; nos demais, a história do disco dentro do tema (o que ele fundou, quem influenciou, como foi recebido) pesa tanto quanto a ponte. Disco clássico também exige conferir onde ouvir hoje (player e Bandcamp), sem memória.
+
 ## O leitor e o gosto dele (use para a "ponte")
 - Canção confessional: Lucy Dacus, Phoebe Bridgers, Julia Jacklin, Soccer Mommy, Waxahatchee, Sharon Van Etten, Japanese Breakfast.
 - Art-rock e pós-punk: Geese, bar italia, Sweeping Promises, Blonde Redhead, The Last Dinner Party, The Strokes.

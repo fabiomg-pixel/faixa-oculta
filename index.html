@@ -219,6 +219,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sec-head h3 { margin: 0; font: 900 var(--fs-xl)/.95 var(--f-display); font-stretch: 62%; text-transform: lowercase; }
 .sec-head p { margin: 0; color: var(--muted); font-style: italic; }
 
+.eixo { margin: 0 0 var(--sp-4); padding: var(--sp-3) var(--sp-3); border-left: var(--bw-rule) solid var(--sec); background: var(--sec-f); color: var(--on-sec); max-width: 80ch; }
+.eixo h4 { margin: 2px 0 var(--sp-1); font: 900 var(--fs-l, 26px)/1.05 var(--f-display); font-stretch: 62%; }
+.eixo p { margin: 0; line-height: 1.5; }
+.eixo-k { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+.eixo-novos { margin-top: var(--sp-5, 32px); padding-top: var(--sp-3); border-top: 1px dashed var(--muted); }
+.eixo-novos .eixo-k { margin-bottom: var(--sp-2); color: var(--muted); }
+
 /* Album cards */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-3); }
 .card { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
@@ -1437,9 +1444,9 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
 <script>
 (() => {
   const SECOES = {
-    radar: { titulo: "no seu radar", sub: "Discos novos de quem você já ouve.", chip: "Seus artistas" },
-    descobertas: { titulo: "descobertas", sub: "Discos de 2026 bem recebidos pela crítica, de artistas que você ainda não segue.", chip: "Descobertas" },
-    brasil: { titulo: "brasil 2026", sub: "O que a crítica brasileira destacou no ano, perto do seu lado inquieto.", chip: "Brasil" },
+    radar: { titulo: "no seu radar", sub: "Lançamentos do mês, de quem você já ouve.", chip: "Seus artistas" },
+    descobertas: { titulo: "descobertas", sub: "Discos clássicos ou bem analisados pela crítica, ligados ao tema do mês, de artistas que você talvez não conheça.", chip: "Descobertas" },
+    brasil: { titulo: "brasil", sub: "O que a crítica brasileira consagrou, perto do seu lado inquieto.", chip: "Brasil" },
     breve: { titulo: "em breve", sub: "Anunciados e previstos. Fique de olho.", chip: "Agenda" },
   };
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
@@ -1448,12 +1455,12 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     cinema: {
       ed: "cine_edicoes", it: "cine_itens", gu: "cine_guias", lista: "filmes", nome: "cinema",
       secoes: {
-        cartaz: { titulo: "nos cinemas", sub: "Em cartaz ou estreando nos próximos dias." },
+        cartaz: { titulo: "nos cinemas", sub: "Lançamentos: em cartaz ou estreando nos próximos dias." },
         achados: { titulo: "achados no streaming", sub: "Filmes bons que já estão nas plataformas e talvez tenham passado batido." },
         series: { titulo: "séries que acabam", sub: "Minisséries e séries limitadas: começo, meio e fim." },
         pop: { titulo: "cultura pop", sub: "O que todo mundo está vendo e merece seu tempo, com leitura crítica." },
         brasil: { titulo: "cinema brasileiro", sub: "Filmes nacionais recentes para ver agora." },
-        anime: { titulo: "anime do mês", sub: "Séries da temporada e filmes de anime no Brasil, com a plataforma conferida." },
+        anime: { titulo: "anime do mês", sub: "Um eixo por mês, com clássicos e obras bem analisadas e onde ver no Brasil." },
         breve: { titulo: "em breve", sub: "Estreias anunciadas para os próximos meses." },
       },
       rot: ["Quero ver", "Vi"], ler: "Ler a crítica", edicaoRot: "Cinema",
@@ -1462,12 +1469,12 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     livros: {
       ed: "livro_edicoes", it: "livro_itens", gu: "livro_guias", lista: "livros", nome: "livros",
       secoes: {
-        lancamentos: { titulo: "lançamentos", sub: "Livros novos no Brasil, escolhidos pela qualidade e não pelo barulho." },
-        brasil: { titulo: "literatura brasileira", sub: "Ficção e crônica contemporâneas." },
+        lancamentos: { titulo: "lançamentos", sub: "Lançamentos: livros novos no Brasil, escolhidos pela qualidade e não pelo barulho." },
+        brasil: { titulo: "literatura brasileira", sub: "Ficção e crônica brasileiras, clássicas e contemporâneas." },
         ideias: { titulo: "ideias", sub: "Não ficção curta: ciência, história, sociedade." },
         achados: { titulo: "achados", sub: "Pérolas curtas, clássicos esquecidos e pequenas editoras." },
         pop: { titulo: "cultura pop", sub: "Ficção científica, fantasia, thriller político e os livros de que todo mundo fala, com leitura crítica." },
-        quadrinhos: { titulo: "quadrinhos e mangá", sub: "Graphic novels autorais, HQ brasileira e europeia, alternativo e mangá, fora do mundo dos super-heróis." },
+        quadrinhos: { titulo: "quadrinhos e mangá", sub: "Um eixo por mês, com clássicos e obras bem analisadas fora do mundo dos super-heróis, e edição brasileira conferida." },
       },
       rot: ["Quero ler", "Li"], ler: "Ler a resenha", edicaoRot: "Livros",
       busca: (q) => [["Amazon", `https://www.amazon.com.br/s?k=${q}`], ["Google Play Livros", `https://play.google.com/store/search?q=${q}&c=books`], ["Estante Virtual", `https://www.estantevirtual.com.br/busca?q=${q}`], ["Goodreads", `https://www.goodreads.com/search?q=${q}`]],
@@ -2591,9 +2598,15 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
         const def = cfg.secoes[b.secao] || { titulo: b.secao, sub: "" };
         const lista = itens.filter((i) => i.secao === b.secao && i !== dest);
         if (!lista.length) continue;
+        // Seção temática (anime, quadrinhos): o layout pode trazer `tema` {titulo, texto}; itens com `lancamento` vão para um bloco à parte.
+        const tema = b.tema && typeof b.tema === "object" ? b.tema : null;
+        const novos = tema ? lista.filter((i) => i.lancamento) : [];
+        const base = tema ? lista.filter((i) => !i.lancamento) : lista;
         partes.push(h("section", { class: "secao", id: `${cfg.nome}-${b.secao}` }, h("div", { class: "wrap" },
           h("div", { class: "sec-head" }, h("span", { class: "num", "aria-hidden": "true" }, secaoNum(n)), h("h3", null, def.titulo), h("p", null, def.sub)),
-          h("div", { class: "mgrid" }, lista.map((a) => cardObra(a, a._id, cfg))))));
+          tema ? h("div", { class: "eixo" }, h("div", { class: "eixo-k mono" }, "Eixo do mês"), h("h4", null, str(tema.titulo)), tema.texto ? h("p", null, str(tema.texto)) : null) : null,
+          h("div", { class: "mgrid" }, base.map((a) => cardObra(a, a._id, cfg))),
+          novos.length ? h("div", { class: "eixo-novos" }, h("div", { class: "eixo-k mono" }, novos.length > 1 ? "Lançamentos do mês" : "Lançamento do mês"), h("div", { class: "mgrid" }, novos.map((a) => cardObra(a, a._id, cfg)))) : null)));
       } else if (b.tipo === "guia" && guias.get(b.id)) partes.push(guiaObra(guias.get(b.id), cfg));
     }
     if (cfg === REVISTAS.cinema) { const k = blocoChaves(); if (k) partes.push(h("section", { class: "secao", id: "cinema-config" }, h("div", { class: "wrap" }, k))); }
