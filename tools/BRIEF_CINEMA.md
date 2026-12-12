@@ -31,6 +31,12 @@ A Faixa Oculta é uma revista pessoal, feita para um único leitor: o Fabio, pro
 - Não invente elenco, prêmio, nota, duração, disponibilidade ou trailer.
 - Direitos autorais: não copie frases de críticas; parafraseie. No máximo UMA citação curta (menos de 15 palavras) no lote inteiro, com a fonte.
 
+## Anime do mês (seção `anime`, mensal)
+Toda edição de cinema tem uma seção `anime`, com 4 a 6 itens do mês: séries da temporada em exibição ou estreando e filmes de anime em cartaz ou chegando ao streaming no Brasil. Séries curtas, minisséries e temporadas fechadas têm prioridade; uma série longa só entra quando a temporada do mês é uma boa porta de entrada, e isso fica dito. Prefira o autoral e o que bate com o gosto dele (ficção científica, história, política, ecologia) à franquia de pancadaria.
+- Campos: os mesmos de filme ou série (`tipo` "serie" ou "filme"; `secao` "anime"), com `autor` = diretor ou, na falta, estúdio, e o estúdio dito no `texto` ou na resenha. `onde` precisa citar a plataforma ou o cinema no Brasil (Crunchyroll, Netflix, Prime Video, HBO Max, Disney+, cinemas) conferido numa página lida na semana (Crunchyroll, Netflix, distribuidora, Ingresso.com, AdoroCinema, veículos como Omelete e O Vício); se o dado vier só de um veículo, diga isso na `recepcao` ou no `onde`. Se a data no Brasil não foi anunciada, escreva isso, não estime.
+- `resenha`: 3 ou 4 parágrafos como nos demais itens, mas só com o que foi lido (sinopse oficial, notícia, crítica). Sem crítica lida, diga "sem crítica lida até a data da edição" na `recepcao`.
+- Mesmos padrões de fato e de voz do resto do brief. `busca_capa`: título original, estúdio e ano.
+
 ## Guias
 Um guia tem: `id` (ex.: "guia-cine-<slug>"), `tipo` ("Movimento", "Cineasta", "Grupo", "Estilo" ou "Tema"), `titulo`, `subtitulo` (uma frase), `texto` (abertura de 4 a 6 frases que explica o movimento, o cineasta ou o tema e como ler a lista), `ponte` (com o gosto dele), `filmes`: 5 a 7 filmes em ordem de ver, cada um com todos os campos acima (a `resenha` dos filmes de guia pode ter 3 parágrafos e de 150 a 220 palavras) e mais `nota` (uma frase sobre o lugar daquele filme no guia).
 

@@ -31,6 +31,12 @@ A Faixa Oculta é uma revista pessoal, feita para um único leitor: o Fabio, pro
 - Não invente editora, tradutor, prêmio, páginas ou trechos.
 - Direitos autorais: não copie frases do livro nem de resenhas; parafraseie. No máximo UMA citação curta (menos de 15 palavras) no lote inteiro, com a fonte.
 
+## Quadrinhos e mangá (seção `quadrinhos`, mensal)
+Toda edição de livros tem uma seção `quadrinhos`, com 4 a 6 itens do mês, pensada para quadrinhos fora do grande cenário de super-herói: graphic novels autorais, quadrinho brasileiro independente, europeu e franco-belga, alternativo norte-americano e mangá (seinen, josei e autorais; volumes novos ou séries que chegam ao Brasil). Super-herói de Marvel ou DC só em caso excepcional, e a resenha diz que é exceção e por quê. Procure em Veneta, Comix Zone, Mino, Conrad, Quadrinhos na Cia, Pipoca & Nanquim, JBC, Panini, Devir, Darkside, Todavia e na imprensa especializada (Fora do Plástico, Biblioteca Brasileira de Mangás, Omelete).
+- Campos: os de livro, com `tipo` "quadrinhos" e `secao` "quadrinhos". `autor` lista roteirista e desenhista quando forem pessoas diferentes. `tempo`: "~224 páginas, cerca de 2h de leitura", com as páginas conferidas na página da editora ou de venda. `onde`: editora brasileira, tradutor se houver, formato e onde comprar ou ler (site da editora, Amazon, livrarias, pré-venda com a data). Em pré-venda ou lançamento futuro, a data vai no `onde`, e o item serve de aviso, não de leitura.
+- Fatos: edição brasileira, páginas, data e preço lidos numa página aberta (editora, Companhia das Letras, Comix Zone, Veneta, Biblioteca Brasileira de Mangás, Fora do Plástico). A resenha só diz o que a sinopse ou a notícia disse. Capas pela fonte genérica (editora, iTunes, Open Library), nunca por `tools/capas_obras.py`.
+- Mesmos padrões de fato e de voz do resto do brief. `busca_capa`: título + autor + editora.
+
 ## Guias
 Um guia tem: `id` (ex.: "guia-livro-<slug>"), `tipo` ("Tradição", "Grupo", "Autor", "Gênero" ou "Tema"), `titulo`, `subtitulo` (uma frase), `texto` (abertura de 4 a 6 frases que explica o tema e como ler a lista), `ponte`, `livros`: 5 a 7 livros em ordem de leitura, cada um com todos os campos acima (a `resenha` dos livros de guia pode ter 3 parágrafos e de 150 a 220 palavras) e mais `nota` (uma frase sobre o lugar daquele livro no guia). Prefira livros com edição brasileira em catálogo.
 
