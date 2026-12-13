@@ -13,6 +13,43 @@ desde a anterior, recalcula o consenso e reescreve o que mudou. Leitor, voz e re
 Se uma lista não sair ou ficar atrás de paywall, use outra de mesmo nível e diga qual no relatório e em `metodo`.
 Lista lida por reprodução (Wikipedia, agregador) diz isso. Nada de posição, título ou autor de memória.
 
+## Duas camadas de listas (a partir de 12/12/2026)
+- **Listas principais** (`camada`: "principal", o padrão quando o campo falta): as 16 que o Fabio escolheu. Dão o consenso "das
+  principais", com a pontuação de 20 a 1 descrita no `metodo`, que não muda.
+- **Listas complementares** (`camada`: "complementar"): listas de fim de ano de peso, já publicadas e legíveis sem contornar
+  bloqueio, que formam o **consenso ampliado** (principais + complementares). Meta: 8 a 15 por área, priorizando as de maior
+  tradição. Música: Rolling Stone, NME, Uncut, Mojo, Stereogum, The Quietus, Bandcamp Daily, Resident Advisor, Rough Trade, Paste,
+  Consequence, Crack, NPR, KCRW, The FADER, The Line of Best Fit. Cinema: IndieWire, Film Comment, Little White Lies, Variety,
+  Vulture, NYT, Slant, Film Stage, Consequence, RogerEbert.com, Rolling Stone. Livros: Washington Post, Time, Publishers Weekly,
+  Kirkus, LA Times, NPR, Lit Hub, WSJ, USA Today, The Atlantic, Slate. Brasileiras, se existirem: Rolling Stone Brasil, Omelete,
+  Estadão, O Globo, Veja, Tenho Mais Discos Que Amigos, Monkeybuzz, Revista Bula.
+- **Agregadores aceitos** para ler posições quando a página original bloqueia: Year-End Lists (yearendlists.com, páginas
+  `/2026/<lista>`; categorias `/category/2026-albums`, `-movies`, `-books`), Album of the Year ("list aggregate"; bloqueou a leitura
+  em 12/12), Metacritic de fim de ano, Lit Hub "The Ultimate Best Books of 2026 List" e High On Films (para o Film Comment).
+  CriticsTop10 só como contexto. Diga em `lida_via` de cada lista de onde veio ("página do veículo" ou "reprodução no Year-End
+  Lists (a página original não foi aberta)"). Nada de contornar 403, captcha, "Client Challenge" ou paywall, nem de identificação falsa.
+- Campos de cada lista complementar: `camada`, `ranqueada` (false se alfabética ou sem posições), `tamanho` (total publicado, mesmo
+  que só o começo tenha sido lido), `lida_via`, `pos_por_categoria` (true quando as posições são só dentro de categorias, como em
+  Time e LA Times) e `top` com `chave` = slug do título + "--" + slug do autor. Nos filmes use o título em inglês e reaproveite a
+  chave que o Sight and Sound já usou; em discos e livros, reaproveite a chave existente da mesma obra (variantes como
+  "Wor$t"/"Worst" e edições deluxe pedem conferência). As principais de 50 que só registram 20 posições levam `tamanho`: 50.
+- **Pontuação do consenso ampliado** (`python3 -I tools/melhores.py <docs.json> --conjunto ampliado`): lista ranqueada de N obras,
+  posição p vale 1 − (p − 1)/N (o 1º vale 1, o último 1/N); sem ranking, ou com posições só dentro de categorias, todas as obras
+  valem (N + 1)/(2N), a média de uma ranqueada do mesmo tamanho. Soma; empate: mais listas, depois melhor posição. Normalizar pelo
+  tamanho faz uma lista de 100 e uma de 10 pesarem parecido. `--conjunto principais` (o padrão) segue idêntico ao de antes: rode antes e
+  depois e compare o `--saida`. Canções (`tipo: "cancoes"`) continuam fora.
+  Observação: no modo `principais` a Quatro Cinco Um recebe pontos pela posição na categoria (1º = 20), e não 10 como diz o texto de
+  `metodo`; foi mantido para não mudar o resultado atual. No ampliado ela vale como lista sem ranking.
+- Cada área ganha `ampliado` { itens (top 20: pos, chave, titulo, autor, pontos, n_listas, listas), n_listas, n_principais,
+  n_complementares }. As obras novas do top 10 do ampliado têm cartão completo (texto, capa, painel, links); as que já estão em `obras`
+  não repetem o cartão. A página mostra "em N listas" e as posições em cada lista (recolhíveis), ao lado do consenso das principais,
+  e o placar "listas consideradas: X principais + Y complementares".
+- **Limite de 256 KB por documento.** O principal `melhores/<ano>` guarda listas principais, `areas[].obras`, temas, método e fontes.
+  O resto vai em documentos auxiliares da mesma coleção, com `ed` = ano e `tipo_doc`: `<ano>~listas-<area>` (`tipo_doc: "listas"`,
+  as complementares da área) e `<ano>~obras-ampliado` (`tipo_doc: "obras"`, com `areas.<area>.obras` = cartões das obras novas do
+  ampliado e `areas.<area>.ampliado`). A página junta tudo; documento com `tipo_doc` nunca é tratado como edição. Ao gravar, use
+  `if_version` em cada um.
+
 ## Documento `melhores/<ano>`
 ```json
 { "titulo": "Melhores de 2026", "manchete": "frase de capa", "atualizado": "AAAA-MM-DD",
@@ -68,10 +105,14 @@ disco que está no top da edição ] }. A página mostra a subseção depois dos
 `metodo` e `fontes`: a lista de canções está fora da pontuação.
 
 ## Cada rodada
-1. `git pull`; exporte `melhores` (ArtifactData list, out_dir) e leia a versão atual.
+1. `git pull`; exporte `melhores` (ArtifactData list, out_dir; são 5 documentos, veja "Duas camadas") e leia a versão atual.
 2. Para cada lista "aguardando", veja se saiu (e se a "publicada" ganhou atualização). Levante os 20 primeiros com
    `chave` = slug do título + "--" + slug do autor (a mesma obra precisa da mesma chave em todas as listas).
-3. `python3 -I tools/melhores.py listas_*.json --top 15 --saida ranking.json` dá o consenso por área.
+   **Toda rodada busca também listas novas de peso (camada complementar), não só as aguardando**: percorra o índice do
+   Year-End Lists por categoria (`/category/2026-albums`, `-movies`, `-books`, páginas 2 e 3) e procure os veículos da lista
+   acima que ainda não estão no documento. Acrescente nos documentos `~listas-<area>`.
+3. `python3 -I tools/melhores.py <todos os documentos>.json --top 15 --saida ranking.json` dá o consenso das principais; com
+   `--conjunto ampliado --top 20` dá o ampliado (junte as `listas` do principal e dos auxiliares num JSON só).
 4. Escreva ou atualize as obras do top 10 de cada área (só as novas ou as que mudaram de posição precisam de texto novo),
    os temas e o editorial. Pontuação e listas usadas vão em `metodo`.
    Toda obra nova no top (ou que entrou depois do painel) ganha `painel` (veja acima); obra que já tem painel só precisa de

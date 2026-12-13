@@ -199,6 +199,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .mh-cancoes li p { margin: 2px 0 4px; line-height: 1.5; }
 .mh-lista { border-top: 1px solid var(--rule, #ddd); padding: 10px 0; }
 .mh-lista ol { margin: 8px 0; padding-left: 26px; }
+.mh-compl > summary, .mh-pos > summary { cursor: pointer; font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--sec); }
+.mh-linha .pos { font-size: 28px; }
+.mh-linha h4 { font-size: 16px; }
+.mh-linha .cv:empty { width: 0; }
 .mh-lista .leit { color: var(--muted); font-style: italic; margin: 6px 0; }
 @media (max-width: 640px) { .mh-obra { grid-template-columns: 36px 72px minmax(0, 1fr); gap: 10px; } .mh-obra .cv { width: 72px; } .mh-obra .pos { font-size: 28px; } }
 .sec-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--sp-3); align-items: end; border-bottom: var(--bw-rule) solid var(--ink); padding-bottom: var(--sp-2); margin-bottom: var(--sp-4); }
@@ -4106,6 +4110,15 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       h("a", { href: ytLista(a) ? `https://music.youtube.com/playlist?list=${ytLista(a)}` : `https://music.youtube.com/search?q=${q}`, target: "_blank", rel: "noopener" }, "YT Music"),
       h("a", { href: safeUrl(a.spotify_url) || `https://open.spotify.com/search/${q}`, target: "_blank", rel: "noopener" }, "Spotify"));
   }
+  // Obras dos Melhores: as das edições (areas[].obras) e as do consenso ampliado, que ficam em documentos auxiliares (tipo_doc "obras").
+  function todasMh() {
+    const out = [];
+    for (const e of arr(S.melhores)) {
+      if (e.tipo_doc) { if (e.tipo_doc === "obras") for (const [id, x] of Object.entries(e.areas || {})) for (const o of arr(x && x.obras)) out.push([e, { id }, o]); continue; }
+      for (const a of arr(e.areas)) for (const o of arr(a.obras)) out.push([e, a, o]);
+    }
+    return out;
+  }
   // Painel por obra dos Melhores do ano: notas da crítica, resenhas resumidas (mesmos campos das leituras dos
   // mensais: fonte, autor, titulo, data, nota, resumo, citacao, url) e matérias para se aprofundar (como `aprofundar` das semanas).
   function painelObra(o, opts) {
@@ -4177,7 +4190,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       h("h2", null, d ? str(d.titulo) : "página não encontrada"),
       h("p", { class: "quem" }, d ? "Página em preparo. Volte em alguns minutos." : "Esta obra ainda não tem página. Peça pelo botão “Página da obra” na lista."))];
     const c = d.conteudo && typeof d.conteudo === "object" ? d.conteudo : {};
-    const obra = arr(S.melhores).flatMap((e) => arr(e.areas).flatMap((a) => arr(a.obras))).find((o) => idObra(o.chave) === id);
+    const obra = (todasMh().find(([, , o]) => idObra(o.chave) === id) || [])[2];
     return [h("article", { class: "wrap ob-pg" }, voltar,
       h("div", { class: "kicker mono", style: "margin-top:16px" }, `${str(d.area)} · página atualizada em ${fmtDataCurta(d.atualizado)}`),
       h("h2", null, str(d.titulo)),
@@ -4226,7 +4239,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       for (const it of arr(S[cfg.it])) poe(it._id, { tipo: tipoCons(it.tipo, it.secao), titulo: str(it.titulo), autor: str(it.autor), ano: anoDe(it.ano), capa: it.capa, ref: `${cfg.it}/${it._id}` });
       for (const g of arr(S[cfg.gu])) arr(g[cfg.lista]).forEach((o, i) => { const k = `${g._id}~${i}`; poe(k, { tipo: tipoCons(o.tipo), titulo: str(o.titulo), autor: str(o.autor), ano: anoDe(o.ano), capa: o.capa, ref: `${cfg.gu}/${k}` }); });
     }
-    for (const e of arr(S.melhores)) for (const a of arr(e.areas)) for (const o of arr(a.obras)) {
+    for (const [e, a, o] of todasMh()) {
       const t = a.id === "musica" ? "album" : tipoCons(o.tipo) !== "outro" ? tipoCons(o.tipo) : a.id === "cinema" ? "filme" : "livro";
       poe(`melhores:${o.chave}`, { tipo: t, titulo: str(o.titulo), autor: str(o.autor), ano: anoDe(o.ano), capa: o.capa, painel: o.painel, ref: `melhores/${e._id}#${str(o.chave)}` });
     }
@@ -4238,7 +4251,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     if (temPainel(info.painel)) return info.painel;
     if (!idxPainel) {
       idxPainel = new Map();
-      for (const e of arr(S.melhores)) for (const a of arr(e.areas)) for (const o of arr(a.obras)) if (temPainel(o.painel)) idxPainel.set(`${normTxt(o.titulo)}|${normTxt(o.autor)}`, o.painel);
+      for (const [, , o] of todasMh()) if (temPainel(o.painel)) idxPainel.set(`${normTxt(o.titulo)}|${normTxt(o.autor)}`, o.painel);
     }
     return idxPainel.get(`${normTxt(info.titulo)}|${normTxt(info.autor)}`) || null;
   }
@@ -4557,40 +4570,18 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       })),
       safeUrl(c.url) ? h("p", null, h("a", { href: safeUrl(c.url), target: "_blank", rel: "noopener" }, "Ver a lista completa de 50 canções na Paste")) : null);
   }
-  function blocoMelhores() {
-    if (!S.loaded.melhores) return [estado("abrindo os melhores do ano", "A edição especial aparece aqui assim que o arquivo responder.")];
-    const eds = [...arr(S.melhores)].sort((a, b) => str(b._id).localeCompare(str(a._id)));
-    const ed = eds[0];
-    if (!ed) return [estado("melhores do ano", "A edição especial começa a ser montada quando as primeiras listas da crítica saírem.")];
-    const listas = arr(ed.listas);
-    const nomeLista = new Map(listas.map((l) => [str(l.id), str(l.nome) || str(l.veiculo)]));
-    const partes = [];
-    const areas = arr(ed.areas);
-    const deDiscos = (l) => l.tipo !== "cancoes";
-    const publicadas = listas.filter((l) => l.status === "publicada" && deDiscos(l)).length;
-    partes.push(h("section", { class: "wrap mh-intro", id: "mh-topo" },
-      h("div", { class: "kicker mono" }, `Edição especial · ${str(ed.titulo)} · atualizada em ${fmtDataCurta(ed.atualizado)} · ${publicadas} de ${listas.filter(deDiscos).length} listas publicadas`),
-      h("h2", null, str(ed.manchete || ed.titulo)),
-      ed.editorial ? h("p", { class: "lede" }, str(ed.editorial)) : null,
-      ed.metodo ? h("p", { class: "mh-met" }, h("b", null, "Como lemos as listas. "), str(ed.metodo)) : null,
-      areas.length ? h("nav", { class: "mh-areas", "aria-label": "Áreas" }, areas.map((a) => h("a", { href: `#mh-${str(a.id)}`, onclick: (e) => { e.preventDefault(); document.getElementById(`mh-${str(a.id)}`)?.scrollIntoView({ behavior: "smooth" }); } }, str(a.titulo)))) : null));
-    if (listas.length) partes.push(h("section", { class: "wrap secao", id: "mh-placar" },
-      h("div", { class: "sec-head" }, h("span", { class: "num", "aria-hidden": "true" }, "00"), h("h3", null, "as listas"), h("p", null, "Quais listas já saíram e quais ainda esperamos.")),
-      h("ul", { class: "mh-placar" }, listas.map((l) => h("li", null,
-        h("span", { class: `st ${l.status === "publicada" ? "ok" : "no"}` }, l.status === "publicada" ? `publicada${l.data ? " · " + fmtDataCurta(l.data) : ""}` : "aguardando"), h("br"),
-        safeUrl(l.url) ? h("a", { href: safeUrl(l.url), target: "_blank", rel: "noopener" }, str(l.nome)) : h("b", null, str(l.nome)),
-        h("span", { class: "mh-met" }, ` · ${[l.area_rot, l.pais].map(str).filter(Boolean).join(" · ")}${l.tipo === "cancoes" ? " · canções, fora da pontuação de discos" : ""}`))))));
-    areas.forEach((a, i) => {
-      const obras = arr(a.obras);
-      const corpo = [];
-      if (a.abertura) corpo.push(h("p", { class: "lede", style: "max-width:40em" }, str(a.abertura)));
-      if (obras.length) corpo.push(h("ol", { class: "mh-rank" }, obras.map((o, k) => h("li", { class: "mh-obra" },
-        h("span", { class: "pos", "aria-hidden": "true" }, String(o.posicao || k + 1)),
+  // Cartão de obra dos Melhores, usado no consenso das principais e no consenso ampliado.
+  function cartaoMh(o, k, a, nomeLista, opc) {
+    opc = opc || {};
+    const chipsL = arr(o.listas);
+    const chipLista = (x) => h("span", null, `${nomeLista.get(str(x.lista)) || str(x.lista)}${x.pos ? " " + str(x.pos) + "º" : ""}`);
+    return h("li", { class: "mh-obra" },
+        h("span", { class: "pos", "aria-hidden": "true" }, String(opc.pos || o.posicao || k + 1)),
         h("div", { class: "cv" }, capaObra(o)),
         h("div", { style: "min-width:0" },
           h("h4", null, str(o.titulo)),
           h("p", { class: "quem" }, [o.autor, o.ano, o.pais].map(str).filter(Boolean).join(" · ")),
-          arr(o.listas).length ? h("div", { class: "mh-chips", "aria-label": "Nas listas" }, arr(o.listas).map((x) => h("span", null, `${nomeLista.get(str(x.lista)) || str(x.lista)}${x.pos ? " " + str(x.pos) + "º" : ""}`))) : null,
+          chipsL.length ? (opc.recolhe ? h("details", { class: "mh-pos" }, h("summary", null, `Posições nas ${chipsL.length} listas`), h("div", { class: "mh-chips", "aria-label": "Nas listas" }, chipsL.map(chipLista))) : h("div", { class: "mh-chips", "aria-label": "Nas listas" }, chipsL.map(chipLista))) : null,
           o.texto ? h("p", { class: "txt" }, str(o.texto)) : null,
           o.onde ? h("div", { class: "onde-l" }, str(o.onde)) : null,
           arr(o.resenha).length || o.recepcao ? h("details", null, h("summary", null, "Ler a análise"),
@@ -4601,16 +4592,85 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
             a.id === "musica" ? botaoOuvir(discoMelhores(o)) : null,
             safeUrl(o.ouvir) ? h("a", { href: safeUrl(o.ouvir), target: "_blank", rel: "noopener" }, a.id === "musica" ? "Bandcamp" : "Ouvir") : null,
             safeUrl(o.fonte) ? h("a", { href: safeUrl(o.fonte), target: "_blank", rel: "noopener" }, "Fonte") : null),
-          a.id === "musica" ? linksMelhores(o) : null)))));
+          a.id === "musica" ? linksMelhores(o) : null));
+  }
+  // Linha curta do consenso ampliado (obras que já aparecem em cartão ou que ficam entre o 11º e o 20º).
+  function linhaAmpliado(it, nomeLista, a, det) {
+    const chipsL = arr(it.listas);
+    return h("li", { class: "mh-obra mh-linha" },
+      h("span", { class: "pos", "aria-hidden": "true" }, String(it.pos)),
+      h("div", { class: "cv" }, det ? capaObra(det) : null),
+      h("div", { style: "min-width:0" },
+        h("h4", null, str(it.titulo)),
+        h("p", { class: "quem" }, `${str(it.autor)} · em ${it.n_listas} ${it.n_listas === 1 ? "lista" : "listas"} · ${Number(it.pontos).toFixed(2).replace(".", ",")} pontos`),
+        det && it.pos <= 10 ? h("p", { class: "txt" }, "Cartão completo no consenso das principais, acima.") : null,
+        chipsL.length ? h("details", { class: "mh-pos" }, h("summary", null, `Posições nas ${chipsL.length} listas`),
+          h("div", { class: "mh-chips", "aria-label": "Nas listas" }, chipsL.map((x) => h("span", null, `${nomeLista.get(str(x.lista)) || str(x.lista)}${x.pos ? " " + str(x.pos) + "º" : ""}`)))) : null));
+  }
+  function blocoMelhores() {
+    if (!S.loaded.melhores) return [estado("abrindo os melhores do ano", "A edição especial aparece aqui assim que o arquivo responder.")];
+    const eds = [...arr(S.melhores)].filter((e) => !e.tipo_doc).sort((a, b) => str(b._id).localeCompare(str(a._id)));
+    const ed = eds[0];
+    if (!ed) return [estado("melhores do ano", "A edição especial começa a ser montada quando as primeiras listas da crítica saírem.")];
+    const auxs = arr(S.melhores).filter((e) => e.tipo_doc && e.ed === ed._id);
+    const listas = [...arr(ed.listas), ...auxs.filter((e) => e.tipo_doc === "listas").flatMap((e) => arr(e.listas))];
+    const auxObras = auxs.find((e) => e.tipo_doc === "obras");
+    const nomeLista = new Map(listas.map((l) => [str(l.id), str(l.nome) || str(l.veiculo)]));
+    const partes = [];
+    const areas = arr(ed.areas).map((a) => { const x = auxObras && auxObras.areas && auxObras.areas[a.id]; return x ? { ...a, obras_ampliado: arr(x.obras), ampliado: x.ampliado } : a; });
+    const deDiscos = (l) => l.tipo !== "cancoes";
+    const ehCompl = (l) => l.camada === "complementar";
+    const principaisL = listas.filter((l) => !ehCompl(l));
+    const complL = listas.filter(ehCompl);
+    const nPrincPub = principaisL.filter((l) => l.status === "publicada" && deDiscos(l)).length;
+    const nComplPub = complL.filter((l) => l.status === "publicada" && deDiscos(l)).length;
+    partes.push(h("section", { class: "wrap mh-intro", id: "mh-topo" },
+      h("div", { class: "kicker mono" }, `Edição especial · ${str(ed.titulo)} · atualizada em ${fmtDataCurta(ed.atualizado)} · listas consideradas: ${nPrincPub} principais + ${nComplPub} complementares (${principaisL.filter(deDiscos).length - nPrincPub} principais ainda aguardando)`),
+      h("h2", null, str(ed.manchete || ed.titulo)),
+      ed.editorial ? h("p", { class: "lede" }, str(ed.editorial)) : null,
+      ed.metodo ? h("p", { class: "mh-met" }, h("b", null, "Como lemos as listas. "), str(ed.metodo)) : null,
+      areas.length ? h("nav", { class: "mh-areas", "aria-label": "Áreas" }, areas.map((a) => h("a", { href: `#mh-${str(a.id)}`, onclick: (e) => { e.preventDefault(); document.getElementById(`mh-${str(a.id)}`)?.scrollIntoView({ behavior: "smooth" }); } }, str(a.titulo)))) : null));
+    if (listas.length) partes.push(h("section", { class: "wrap secao", id: "mh-placar" },
+      h("div", { class: "sec-head" }, h("span", { class: "num", "aria-hidden": "true" }, "00"), h("h3", null, "as listas"), h("p", null, "Quais listas já saíram e quais ainda esperamos.")),
+      h("ul", { class: "mh-placar" }, principaisL.map((l) => h("li", null,
+        h("span", { class: `st ${l.status === "publicada" ? "ok" : "no"}` }, l.status === "publicada" ? `publicada${l.data ? " · " + fmtDataCurta(l.data) : ""}` : "aguardando"), h("br"),
+        safeUrl(l.url) ? h("a", { href: safeUrl(l.url), target: "_blank", rel: "noopener" }, str(l.nome)) : h("b", null, str(l.nome)),
+        h("span", { class: "mh-met" }, ` · ${[l.area_rot, l.pais].map(str).filter(Boolean).join(" · ")}${l.tipo === "cancoes" ? " · canções, fora da pontuação de discos" : ""}`)))),
+      complL.length ? h("details", { class: "mh-compl", style: "margin-top:14px" }, h("summary", null, `Listas complementares: ${nComplPub} lidas nesta rodada (somam só no consenso ampliado)`),
+        h("ul", { class: "mh-placar", style: "margin-top:10px" }, complL.map((l) => h("li", null,
+          h("span", { class: "st ok" }, `publicada${l.data ? " · " + fmtDataCurta(l.data) : ""}`), h("br"),
+          safeUrl(l.url) ? h("a", { href: safeUrl(l.url), target: "_blank", rel: "noopener" }, str(l.nome)) : h("b", null, str(l.nome)),
+          h("span", { class: "mh-met" }, ` · ${[l.area_rot, l.pais].map(str).filter(Boolean).join(" · ")}`),
+          l.lida_via ? h("span", { class: "mh-met" }, ` · lida em: ${str(l.lida_via)}`) : null)))) : null));
+    areas.forEach((a, i) => {
+      const obras = arr(a.obras);
+      const corpo = [];
+      if (a.abertura) corpo.push(h("p", { class: "lede", style: "max-width:40em" }, str(a.abertura)));
+      if (obras.length) corpo.push(h("h4", { class: "kicker mono", style: "margin:18px 0 6px" }, "Consenso das listas principais"), h("ol", { class: "mh-rank" }, obras.map((o, k) => cartaoMh(o, k, a, nomeLista))));
+      if (a.ampliado && arr(a.ampliado.itens).length) {
+        const detalhes = new Map([...arr(a.obras), ...arr(a.obras_ampliado)].map((o) => [normTxt(o.chave), o]));
+        const jaAcima = new Set(obras.map((o) => normTxt(o.chave)));
+        corpo.push(h("h4", { class: "kicker mono", style: "margin:28px 0 6px" }, `Consenso ampliado · ${a.ampliado.n_principais} principais + ${a.ampliado.n_complementares} complementares`),
+          h("p", { class: "mh-met" }, "Principais e complementares somadas, com pontuação normalizada pelo tamanho de cada lista (veja “Como lemos as listas”). Abra “Posições” para ver onde cada obra ficou em cada lista."),
+          h("ol", { class: "mh-rank" }, arr(a.ampliado.itens).map((it) => {
+            const det = detalhes.get(normTxt(it.chave));
+            if (det && !jaAcima.has(normTxt(it.chave)) && it.pos <= 10) return cartaoMh({ ...det, listas: it.listas }, it.pos - 1, a, nomeLista, { pos: it.pos, recolhe: true });
+            return linhaAmpliado(it, nomeLista, a, det);
+          })));
+      }
       if (arr(a.temas).length) corpo.push(h("div", { class: "mh-temas" }, arr(a.temas).map((t) => h("article", null,
         h("div", { class: "kicker mono" }, "Tema do ano"), h("h4", null, str(t.titulo)), arr(t.texto).map((p) => h("p", null, str(p)))))));
       if (a.cancoes && arr(a.cancoes.itens).length) corpo.push(blocoCancoes(a.cancoes, a.obras));
       const ls = listas.filter((l) => l.area === a.id && arr(l.top).length);
-      if (ls.length) corpo.push(h("div", { style: "margin-top:24px" }, h("h4", { class: "kicker mono" }, "As listas, uma a uma"), ls.map((l) => h("details", { class: "mh-lista" },
+      const umaLista = (l) => h("details", { class: "mh-lista" },
         h("summary", null, `${str(l.nome)} · ${str(l.pais)}${l.criterio ? " · " + str(l.criterio) : ""}`),
         l.leitura ? h("p", { class: "leit" }, str(l.leitura)) : null,
+        l.lida_via ? h("p", { class: "mh-met" }, `Lida em: ${str(l.lida_via)}.`) : null,
         h("ol", null, arr(l.top).map((t) => h("li", { value: t.pos || null }, h("b", null, str(t.titulo)), t.autor ? `, ${str(t.autor)}` : ""))),
-        safeUrl(l.url) ? h("a", { href: safeUrl(l.url), target: "_blank", rel: "noopener" }, "Ver a lista completa") : null))));
+        safeUrl(l.url) ? h("a", { href: safeUrl(l.url), target: "_blank", rel: "noopener" }, "Ver a lista completa") : null);
+      if (ls.length) corpo.push(h("div", { style: "margin-top:24px" }, h("h4", { class: "kicker mono" }, "As listas, uma a uma"),
+        ls.filter((l) => !ehCompl(l)).map(umaLista),
+        ls.some(ehCompl) ? h("details", { class: "mh-compl" }, h("summary", null, `Listas complementares (${ls.filter(ehCompl).length})`), ls.filter(ehCompl).map(umaLista)) : null));
       partes.push(h("section", { class: "secao", id: `mh-${str(a.id)}` }, h("div", { class: "wrap" },
         h("div", { class: "sec-head" }, h("span", { class: "num", "aria-hidden": "true" }, secaoNum(i + 1)), h("h3", null, str(a.titulo)), h("p", null, str(a.sub || ""))),
         ...corpo)));
