@@ -2694,12 +2694,15 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
   function agJanela() { const q = agF().quando; if (q === "hoje") { const t = agHoje(); return { a: t, b: t }; } return q === "fds" ? agFds() : null; }
   function agNaJanela(s) { const w = agJanela(); if (!w || !s) return true; const d = agD(s); return !!d && d >= w.a && d <= w.b; }
   function agMin(hh) { const m = str(hh).toLowerCase().match(/(\d{1,2})\s*[h:]\s*(\d{2})?/); return m ? Number(m[1]) * 60 + Number(m[2] || 0) : null; }
-  // A session still counts until three hours after it starts.
+  // A session still counts until it ends: its "ate" time (or an "até 0h" note), else three hours after it starts.
   function agSessaoFutura(s) {
     const d = agD(s.data), t = agHoje();
     if (!d) return false; if (d > t) return true; if (d < t) return false;
     const m = agMin(s.hora); if (m == null) return true;
-    const n = new Date(); return m + 180 > n.getHours() * 60 + n.getMinutes();
+    const am = str(s.obs).match(/at[ée]\s*(?:as\s*|às\s*)?(\d{1,2}\s*h(?:\s*\d{2})?)/i);
+    let fimMin = agMin(s.ate) ?? (am ? agMin(am[1]) : null);
+    if (fimMin != null && fimMin <= m) fimMin += 1440;
+    const n = new Date(); return (fimMin ?? m + 180) > n.getHours() * 60 + n.getMinutes();
   }
   function agProxSessao(p) { const xs = arr(p.sessoes).filter(agSessaoFutura).map((x) => agD(x.data).getTime() + (agMin(x.hora) ?? 0) * 6e4); return xs.length ? Math.min(...xs) : Infinity; }
   function agDetalhada(ev) { return arr(ev.sessoes).length > 0 || arr(ev.destaques).some((d) => arr(d.sessoes).length || d.temporada) || arr(ev.dias).length > 0; }
