@@ -91,7 +91,7 @@
 [data-sec="musica"] { --sec: var(--ocre-t); --sec-f: var(--ocre-f); --on-sec: var(--on-ocre); --sec-d: var(--ocre-d); }
 [data-sec="filmes"] { --sec: var(--anil); --sec-f: var(--anil-f); --on-sec: var(--on-anil); --sec-d: var(--anil-d); }
 [data-sec="livros"] { --sec: var(--vinho); --sec-f: var(--vinho-f); --on-sec: var(--on-vinho); --sec-d: var(--vinho-d); }
-[data-sec="agenda"] { --sec: var(--verde); --sec-f: var(--verde-f); --on-sec: var(--on-verde); --sec-d: var(--verde-d); }
+[data-sec="agenda"], [data-sec="diario"] { --sec: var(--verde); --sec-f: var(--verde-f); --on-sec: var(--on-verde); --sec-d: var(--verde-d); }
 /* Spreads, banner and player sit on the graphite band: the page tokens are re-pointed to it. */
 .banner, .spread, .dock {
   --paper: var(--band); --card: var(--band); --ink: var(--band-fg); --muted: var(--band-muted); --rule: var(--band-rule);
@@ -329,6 +329,58 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .es-duvida .ob-bt { margin-top: 6px; }
 .es-aviso { margin-top: var(--sp-4); border-top: 1px solid var(--rule); padding-top: var(--sp-2); color: var(--muted); }
 @media (max-width: 640px) { .es-item { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; } .es-capa img, .es-capa .ph { width: 72px; } }
+
+/* Estante: página do item */
+.es-pg .es-nota { font-size: var(--fs-m); }
+.ob-aviso { font: 500 12px/1.4 var(--f-mono); color: var(--muted); border-left: var(--bw-rule) solid var(--sec); padding: 4px 0 4px 10px; margin: 0 0 var(--sp-3); }
+.es-pg .mh-painel { border-top: var(--bw-rule) solid var(--ink); margin-top: var(--sp-4); padding-top: var(--sp-2); }
+.es-item .acts .ob-bt:first-child { background: var(--ink); color: var(--paper); }
+/* Diário: vistas */
+.fo-fotos { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.fo-foto { position: relative; width: 64px; height: 64px; padding: 0; border: 1px solid var(--rule); background: var(--card); cursor: pointer; overflow: hidden; font: 700 14px var(--f-mono); color: var(--ink); }
+.fo-foto img { width: 100%; height: 100%; object-fit: cover; }
+.fo-foto.mais { display: grid; place-items: center; }
+.fo-fotobt { display: inline-flex; }
+.fo-fotobt .btn { padding: 4px 8px; font-size: 11px; }
+.fo-x { position: absolute; top: 0; right: 0; border: 0; background: var(--ink); color: var(--paper); width: 22px; height: 22px; cursor: pointer; line-height: 1; }
+.fo-gal .fo-foto { width: 140px; height: 140px; }
+.fo-grande { display: block; max-width: 100%; max-height: 70vh; margin: 0 auto var(--sp-2); object-fit: contain; }
+.fo-mapa { height: min(60vh, 460px); min-height: 280px; border: var(--bw) solid var(--ink); margin-bottom: var(--sp-1); z-index: 0; }
+.fo-locais { list-style: none; margin: var(--sp-2) 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 var(--sp-3); }
+.fo-locais li { border-top: 1px solid var(--rule); padding-block: 8px; font-size: var(--fs-s); min-width: 0; overflow-wrap: anywhere; }
+.fo-locais small { display: block; color: var(--muted); }
+.fo-locais a { font: 500 11px var(--f-mono); text-transform: uppercase; letter-spacing: .04em; }
+.fo-sem h4 { margin: var(--sp-3) 0 4px; color: var(--sec); }
+.fo-pop { font: 400 13px/1.35 var(--f-body); color: #161412; }
+.cal { max-width: 560px; }
+.cal-nav { display: flex; align-items: center; gap: var(--sp-1); margin-bottom: var(--sp-1); flex-wrap: wrap; }
+.cal-nav h4 { flex: 1; text-align: center; min-width: 120px; }
+.cal-grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.cal-dow { text-align: center; color: var(--muted); padding-block: 2px; }
+.cal-dia, .cal-vazio { min-height: 46px; border: 1px solid var(--rule); background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 4px 2px; font: 600 14px var(--f-body); color: var(--muted); }
+.cal-vazio { border-color: transparent; }
+.cal-dia.hoje { outline: 2px solid var(--red); outline-offset: -2px; }
+.cal-dia.tem { cursor: pointer; background: var(--card); color: var(--ink); border: var(--bw) solid var(--ink); }
+.cal-dia.tem.sel { background: var(--sec-f); color: var(--on-sec); border-color: var(--sec-f); }
+.cal-pts { display: flex; gap: 2px; margin-top: 4px; }
+.cal-pts i { width: 7px; height: 7px; border-radius: 50%; outline: 1px solid var(--paper); }
+.fo-num-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--sp-3); margin-top: var(--sp-3); }
+.fo-num-cols h4 { margin: 0 0 6px; color: var(--sec); }
+.fo-barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.fo-barras li { display: grid; grid-template-columns: minmax(70px, 120px) minmax(0, 1fr) 24px; gap: 8px; align-items: center; font-size: var(--fs-s); }
+.fo-barra { display: block; height: 10px; background: var(--rule); }
+.fo-barra i { display: block; height: 100%; }
+.fo-barras b { text-align: right; font: 700 13px var(--f-mono); }
+/* Agenda: mandar um evento */
+.ag-pedir { border: var(--bw) solid var(--ink); background: var(--card); padding: 10px var(--sp-2) var(--sp-2); }
+.ag-pedir h3 { margin: 0; font: 900 var(--fs-l)/.95 var(--f-display); font-stretch: 62%; text-transform: lowercase; }
+.ag-pedir > p { margin: 2px 0 6px; color: var(--muted); font-style: italic; font-size: var(--fs-s); }
+.ag-pedir .es-form { margin: 6px 0; }
+.ped-lista { list-style: none; margin: 8px 0 0; padding: 0; }
+.ped-lista li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; border-top: 1px solid var(--rule); padding-block: 6px; font-size: var(--fs-s); min-width: 0; overflow-wrap: anywhere; }
+.ped-lista small { flex-basis: 100%; color: var(--muted); }
+.ped-feito .pill { background: var(--sec-f); color: var(--on-sec); border-color: var(--sec-f); }
+.ped-nao-deu .pill { border-color: var(--red-t); color: var(--red-t); }
 /* Tabs */
 .abas { padding-block: 10px 0 !important; gap: 4px 22px !important; border-bottom: 1px solid var(--rule); }
 .aba { all: unset; cursor: pointer; flex: none; font: 900 26px/1 var(--f-display); font-stretch: 62%; text-transform: lowercase; padding: 4px 0 9px; color: var(--muted); border-bottom: 4px solid transparent; display: inline-flex; gap: 7px; align-items: center; }
@@ -625,11 +677,11 @@ a.ag-ref:hover, a.ag-ref:focus-visible { background: var(--ink); color: var(--pa
 .ag-pend-l span { font-size: 13px; color: var(--muted); }
 .ag-pend .btn { padding: 4px 8px; font-size: 11px; }
 .ag-bt { display: flex; gap: var(--sp-1); flex-wrap: wrap; }
-#ag-fomos.secao { padding-block: var(--sp-4) var(--sp-3); }
-#ag-fomos .sec-head, .ag-gosto .sec-head { margin-bottom: var(--sp-2); padding-bottom: var(--sp-1); }
-#ag-fomos .sec-head .num, .ag-gosto .sec-head .num { font-size: clamp(44px, 6vw, 68px); }
-#ag-fomos .sec-head h3, .ag-gosto .sec-head h3 { font-size: clamp(30px, 4vw, 44px); }
-#ag-fomos .sec-head p, .ag-gosto .sec-head p { font-size: var(--fs-s); line-height: 1.4; max-width: 80ch; }
+#diario.secao { padding-block: var(--sp-4) var(--sp-3); }
+#diario .sec-head, .ag-gosto .sec-head { margin-bottom: var(--sp-2); padding-bottom: var(--sp-1); }
+#diario .sec-head .num, .ag-gosto .sec-head .num { font-size: clamp(44px, 6vw, 68px); }
+#diario .sec-head h3, .ag-gosto .sec-head h3 { font-size: clamp(30px, 4vw, 44px); }
+#diario .sec-head p, .ag-gosto .sec-head p { font-size: var(--fs-s); line-height: 1.4; max-width: 80ch; }
 .fo-bar { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); align-items: center; margin-bottom: 10px; }
 .fo-top { display: flex; align-items: center; gap: var(--sp-1) var(--sp-2); flex-wrap: wrap; }
 .fo-filtros { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); }
@@ -1434,6 +1486,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
 
 <dialog class="leitura" id="leitura" lang="pt-BR" aria-label="Página do disco"></dialog>
 <dialog class="texto" id="texto" lang="pt-BR" aria-label="Leitura"></dialog>
+<dialog class="texto" id="dlg-foto" lang="pt-BR" aria-label="Foto do diário"></dialog>
 <dialog class="texto ida-dlg" id="dlg-ida" aria-labelledby="dlg-ida-tit"></dialog>
 <dialog class="texto convite-dlg" id="dlg-convite" aria-labelledby="dlg-convite-tit"></dialog>
 
@@ -1502,8 +1555,8 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     },
   };
   const COLS_REV = ["cine_edicoes", "cine_itens", "cine_guias", "livro_edicoes", "livro_itens", "livro_guias", "leituras", "melhores", "obras", "consumidos"];
-  const S = { db: null, uid: null, edicoes: [], itens: [], guias: [], semanas: [], cultura: [], dias: [], cine_edicoes: [], cine_itens: [], cine_guias: [], livro_edicoes: [], livro_itens: [], livro_guias: [], leituras: [], melhores: [], obras: [], consumidos: [], cMsg: {}, cBusy: {}, cTipo: "todos", cFormMsg: "", cForm: { texto: "", tipo: "", data: hojeISO0(), comentario: "", nota: "" }, obraAberta: null, obraMsg: {}, obraBusy: {}, selRev: {}, agenda: null, agQuando: "mes", agOnde: "todos", agTipo: "todos", agQ: "", agAbertos: {}, agRasc: {}, agNota: null, agDispOpen: false, agInfo: {}, agPlInfo: false, agArtistas: {}, agArtistasYT: {}, comentarios: {}, marcasEm: {}, idasMod: {}, idasDel: {}, notasNovas: [], fIda: { ano: String(new Date().getFullYear()), tipo: "todos" }, notaMsg: "", loaded: {}, marcas: {}, aval: {}, avalEm: {}, sel: null, selSem: null, selDia: null, aba: "hoje", filtro: "tudo", podeMarcar: false, falhou: false, noticiasSalvas: {}, filtroSalvas: false, visao: "nacional" };
-  const ABAS = [["hoje", "hoje"], ["noticias", "semana"], ["musica", "música"], ["filmes", "filmes"], ["livros", "livros"], ["melhores", "melhores do ano"], ["estante", "estante"], ["agenda", "agenda"], ["arquivo", "arquivo"]];
+  const S = { db: null, uid: null, edicoes: [], itens: [], guias: [], semanas: [], cultura: [], dias: [], cine_edicoes: [], cine_itens: [], cine_guias: [], livro_edicoes: [], livro_itens: [], livro_guias: [], leituras: [], melhores: [], obras: [], consumidos: [], agPedidos: [], pedForm: { url: "", data: "", comentario: "" }, pedMsg: "", pedBusy: false, esAberto: null, diaVista: "lista", diaMes: null, diaSel: null, locais: {}, assets: null, fotoMsg: {}, cMsg: {}, cBusy: {}, cTipo: "todos", cFormMsg: "", cForm: { texto: "", tipo: "", data: hojeISO0(), comentario: "", nota: "" }, obraAberta: null, obraMsg: {}, obraBusy: {}, selRev: {}, agenda: null, agQuando: "mes", agOnde: "todos", agTipo: "todos", agQ: "", agAbertos: {}, agRasc: {}, agNota: null, agDispOpen: false, agInfo: {}, agPlInfo: false, agArtistas: {}, agArtistasYT: {}, comentarios: {}, marcasEm: {}, idasMod: {}, idasDel: {}, notasNovas: [], fIda: { ano: String(new Date().getFullYear()), tipo: "todos" }, notaMsg: "", loaded: {}, marcas: {}, aval: {}, avalEm: {}, sel: null, selSem: null, selDia: null, aba: "hoje", filtro: "tudo", podeMarcar: false, falhou: false, noticiasSalvas: {}, filtroSalvas: false, visao: "nacional" };
+  const ABAS = [["hoje", "hoje"], ["noticias", "semana"], ["musica", "música"], ["filmes", "filmes"], ["livros", "livros"], ["melhores", "melhores do ano"], ["estante", "estante"], ["agenda", "agenda"], ["diario", "diário"], ["arquivo", "arquivo"]];
   const DSEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
 
   // DOM helper: text only, never HTML from data.
@@ -2464,7 +2517,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     try { if (location.hash && location.hash.slice(1) !== k) history.replaceState(null, "", `#${k}`); } catch (e) {}
   }
   function trocarAba(k) {
-    S.aba = k; S.obraAberta = null;
+    S.aba = k; S.obraAberta = null; S.esAberto = null;
     try { localStorage.setItem("fo-aba", k); } catch (e) {}
     hashAba(k);
     // From a link inside the page, land on the new tab's button rather than a random spot in the new content.
@@ -3322,7 +3375,8 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       const nIdas = S.agenda ? idasTodas().length : 0;
       const ir = (id) => (e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
       const atalhos = h("nav", { class: "ag-atalhos", "aria-label": "Nesta página" },
-        h("a", { href: "#ag-fomos", onclick: ir("ag-fomos") }, `Diário fomos${nIdas ? ` (${nIdas})` : ""}`),
+        h("a", { href: "#diario", onclick: (e) => { e.preventDefault(); trocarAba("diario"); } }, `Diário das idas${nIdas ? ` (${nIdas})` : ""}`),
+        S.db ? h("a", { href: "#ag-pedir", onclick: ir("ag-pedir") }, "Mandar um evento") : null,
         h("a", { href: "#ag-gosto", onclick: ir("ag-gosto") }, "Seus gostos"));
       const rail = h("div", { class: "ag-rail" }, h("div", { class: "ag-top" }, h("div", { style: "min-width:0;display:grid;gap:10px" }, head, atalhos), blocoPlaylists(ag)), ctrl);
       const rotQ = (QUANDO_AG.find((q) => q[0] === S.agQuando) || [])[1] || "";
@@ -3337,8 +3391,8 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
           `${S.agDispOpen ? "Esconder" : "Mostrar"} ${disp.length} ${disp.length === 1 ? "item dispensado" : "itens dispensados"}`),
         S.agDispOpen ? colunasAgenda(disp) : null) : null;
       const pend = qOn ? null : blocoPendentes();
-      const main = h("div", { class: "ag-main" }, pend, conta, notaSecao, lista, dispensados);
-      return [h("section", { class: "wrap ag-layout" }, rail, main), blocoFomos(), blocoGosto(ag)];
+      const main = h("div", { class: "ag-main" }, qOn ? null : blocoPedidoEvento(), pend, conta, notaSecao, lista, dispensados);
+      return [h("section", { class: "wrap ag-layout" }, rail, main), blocoGosto(ag)];
     } finally { AGF = null; }
   }
 
@@ -3570,7 +3624,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       campo("Ida (título)", inp("titulo", { placeholder: "Ex.: Black Pantera no Circo", required: true, "aria-required": "true" })),
       edit.evento && edit.evento !== edit.titulo ? h("p", { class: "dica" }, `Dentro de: ${str(edit.evento)}`) : null,
       h("div", { class: "g2" }, campo("Data", inp("data", { type: "date", required: true, "aria-required": "true" })), campo("Hora", inp("hora", { placeholder: "21h" }))),
-      h("div", { class: "g2" }, campo("Local", inp("local")), campo("Bairro ou cidade", inp("bairro"))),
+      h("div", { class: "g2" }, campo("Local", inp("local", { list: "ida-locais" })), campo("Bairro ou cidade", inp("bairro"))),
       h("div", { class: "g2" }, campo("Com quem", inp("com", { placeholder: "Ex.: com a Carol" })), campo("Tipo", sel)),
       h("h3", null, `O que vocês viram (${edit.itens.length})`),
       h("p", { class: "dica" }, "Cada banda, filme ou obra fica separada, com a própria nota. Desmarque “vimos” para quem vocês perderam."),
@@ -3582,6 +3636,14 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       h("div", { class: "fld" }, h("span", null, "Nota geral"), estrelasEd(Number(edit.nota) || 0, (n) => { edit.nota = n; }, "Nota geral", "nota")),
       campo("Comentário", taCom),
       campo("Link (setlist, fotos, ingresso)", inp("link", { type: "url", placeholder: "https://", inputmode: "url" })),
+      h("datalist", { id: "ida-locais" }, nomesDeLocais().map((n) => h("option", { value: n }))),
+      h("h3", null, `Fotos (${fotosDe(edit).length})`),
+      fotosDe(edit).length ? h("div", { class: "fo-fotos" }, fotosDe(edit).map((f, ix) => h("span", { class: "fo-foto" }, h("img", { src: fotoUrl(f), alt: `Foto ${ix + 1}`, loading: "lazy" }),
+        h("button", { type: "button", class: "fo-x", "data-f": `foto${ix}-x`, "aria-label": `Tirar a foto ${ix + 1}`, onclick: () => { edit.fotos = fotosDe(edit).filter((x) => x !== f); redesenhar("add-fotos"); } }, "×")))) : null,
+      S.assets && S.modo !== "site" ? [seletorFotos("Adicionar fotos", async (fs) => {
+        err.textContent = "Enviando fotos…";
+        try { const ids = await subirFotos(fs); edit.fotos = [...fotosDe(edit), ...ids]; redesenhar("add-fotos"); } catch (e) { err.textContent = "Não consegui enviar as fotos agora."; }
+      }, { "data-f": "add-fotos" })] : h("p", { class: "dica" }, S.modo === "site" ? "As fotos só podem ser adicionadas na revista do claude.ai." : "Só quem edita a revista envia fotos."),
       err,
       !pode ? h("p", { class: "dica" }, "Entre no claude.ai para guardar o registro.") : null,
       h("div", { class: "ed-pe" },
@@ -3624,9 +3686,235 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     fecharEditor();
   }
 
-  // The diary: merged visits grouped by month, with the Radar's summary tiles and filters.
-  function blocoFomos() {
-    if (!S.agenda) return null;
+  // ---------- Diário das idas: lista, calendário, mapa, fotos e números ----------
+  // Coordenadas dos locais: documento `agenda/locais` { "<nome normalizado>": {lat, lng, endereco, fonte} }, mantido pela Faixa Oculta.
+  const normLocal = (t) => nrm(str(t).replace(/\([^)]*\)/g, "").split(",")[0]);
+  const ehFoto = (id) => /^[0-9a-f]{32}$/.test(str(id));
+  const fotosDe = (i) => arr(i && i.fotos).filter(ehFoto);
+  const fotoUrl = (id) => `/_blob/${id}`;
+  function buscaLocal(nome) {
+    const k = normLocal(nome), L = S.locais || {};
+    if (!k) return null;
+    let achada = L[k] ? k : null;
+    if (!achada) for (const key of Object.keys(L)) if ((k.startsWith(key + " ") || (k.length > 3 && key.startsWith(k + " "))) && (!achada || key.length > achada.length)) achada = key;
+    const v = achada && L[achada];
+    return v && Number.isFinite(Number(v.lat)) && Number.isFinite(Number(v.lng)) ? { chave: achada, lat: Number(v.lat), lng: Number(v.lng), endereco: str(v.endereco), fonte: str(v.fonte) } : null;
+  }
+  function coordDe(i) {
+    if (Number.isFinite(Number(i.lat)) && Number.isFinite(Number(i.lng)) && i.lat !== "" && i.lng !== "") return { chave: normLocal(i.local) || str(i.id), lat: Number(i.lat), lng: Number(i.lng), endereco: str(i.local), fonte: "registro da ida" };
+    return buscaLocal(i.local);
+  }
+  function nomesDeLocais() {
+    const s = new Set();
+    for (const e of arr(S.agenda && S.agenda.eventos)) for (const g of [e, ...arr(e.destaques), ...arr(e.dias), ...arr(e.sessoes)]) { const n = str(g.local).replace(/\([^)]*\)/g, "").split(",")[0].trim(); if (n && buscaLocal(n)) s.add(n); }
+    return [...s].sort((a, b) => a.localeCompare(b, "pt-BR")).slice(0, 80);
+  }
+  // ----- fotos (capability assets: só editores; o dono tem) -----
+  async function reduzirImagem(file) {
+    try {
+      const bmp = await createImageBitmap(file), max = 1800, sc = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      if (sc === 1 && file.size < 1.5e6) return file;
+      const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(bmp.width * sc)); c.height = Math.max(1, Math.round(bmp.height * sc));
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      return await new Promise((r) => c.toBlob((b) => r(b || file), "image/jpeg", 0.85));
+    } catch (e) { return file; }
+  }
+  async function subirFotos(files) {
+    const ids = [];
+    for (const f of Array.from(files || [])) {
+      if (!/^image\//.test(f.type)) continue;
+      const r = await S.assets.upload(await reduzirImagem(f));
+      if (r && ehFoto(r.id)) ids.push(r.id);
+    }
+    return ids;
+  }
+  function seletorFotos(rot, aoEscolher, attrs) {
+    const inp = h("input", { type: "file", accept: "image/*", multiple: true, hidden: true, "aria-hidden": "true", tabindex: "-1" });
+    inp.addEventListener("change", () => { const fs = Array.from(inp.files || []); inp.value = ""; if (fs.length) aoEscolher(fs); });
+    return h("span", { class: "fo-fotobt" }, inp, h("button", { type: "button", class: "btn", ...(attrs || {}), onclick: () => inp.click() }, rot));
+  }
+  async function adicionarFotosIda(ida, files) {
+    if (!S.assets || !S.podeMarcar || !ida.id) return;
+    S.fotoMsg[ida.id] = "Enviando fotos…"; render();
+    try {
+      const novas = await subirFotos(files);
+      if (!novas.length) { S.fotoMsg[ida.id] = "Nenhuma imagem válida."; render(); return; }
+      const { id, _pend, ...base } = ida;
+      podarLocais();
+      S.idasMod = { ...S.idasMod, [id]: JSON.parse(JSON.stringify({ ...base, fotos: [...fotosDe(ida), ...novas], atualizadoEm: new Date().toISOString() })) };
+      const del = { ...S.idasDel }; delete del[id]; S.idasDel = del;
+      persistirEstado();
+      S.fotoMsg[ida.id] = `${novas.length} ${novas.length === 1 ? "foto guardada" : "fotos guardadas"}.`;
+    } catch (e) { S.fotoMsg[ida.id] = "Não consegui enviar agora (" + str(e && e.code || e && e.message || "erro") + ")."; }
+    render();
+  }
+  function tirarFotoIda(ida, idFoto) {
+    if (!S.podeMarcar || !ida.id) return;
+    const { id, _pend, ...base } = ida;
+    podarLocais();
+    S.idasMod = { ...S.idasMod, [id]: JSON.parse(JSON.stringify({ ...base, fotos: fotosDe(ida).filter((f) => f !== idFoto), atualizadoEm: new Date().toISOString() })) };
+    persistirEstado();
+  }
+  let fotoAberta = null;
+  function abrirFoto(ida, ix) {
+    const fs = fotosDe(ida), d = document.getElementById("dlg-foto");
+    if (!fs.length) return;
+    fotoAberta = { id: ida.id, ix: Math.max(0, Math.min(ix, fs.length - 1)) };
+    desenharFoto();
+    if (!d.open) d.showModal();
+  }
+  function desenharFoto() {
+    const d = document.getElementById("dlg-foto");
+    const ida = idasTodas().find((i) => i.id === (fotoAberta && fotoAberta.id));
+    if (!ida || !fotosDe(ida).length) { if (d.open) d.close(); return; }
+    const fs = fotosDe(ida), ix = Math.min(fotoAberta.ix, fs.length - 1);
+    d.replaceChildren(h("div", { class: "lt-box" },
+      h("div", { class: "lt-bar" }, h("span", { class: "mono" }, `Foto ${ix + 1} de ${fs.length}`), h("button", { class: "l-btn", type: "button", onclick: () => d.close() }, "Fechar ×")),
+      h("img", { class: "fo-grande", src: fotoUrl(fs[ix]), alt: `Foto de ${str(ida.titulo)}, ${fmtDataCurta(ida.data)}` }),
+      h("p", { class: "cred" }, [str(ida.titulo), fmtDataCurta(ida.data), str(ida.local)].filter(Boolean).join(" · ")),
+      h("div", { class: "acts" },
+        h("button", { class: "btn", type: "button", disabled: ix === 0, onclick: () => { fotoAberta.ix = ix - 1; desenharFoto(); } }, "← Anterior"),
+        h("button", { class: "btn", type: "button", disabled: ix >= fs.length - 1, onclick: () => { fotoAberta.ix = ix + 1; desenharFoto(); } }, "Próxima →"),
+        S.podeMarcar ? h("button", { class: "btn del", type: "button", onclick: () => { if (confirm("Tirar esta foto do registro? O arquivo continua guardado.")) { tirarFotoIda(ida, fs[ix]); } } }, "Tirar do registro") : null)));
+  }
+  function gradeFotos(ida, max) {
+    const fs = fotosDe(ida);
+    if (!fs.length) return null;
+    if (S.modo === "site") return h("p", { class: "cred" }, `${fs.length} ${fs.length === 1 ? "foto" : "fotos"}: ficam na revista do claude.ai`);
+    return h("div", { class: "fo-fotos" }, fs.slice(0, max || 99).map((f, ix) =>
+      h("button", { type: "button", class: "fo-foto", "aria-label": `Abrir foto ${ix + 1} de ${fs.length}`, onclick: () => abrirFoto(ida, ix) }, h("img", { src: fotoUrl(f), alt: "", loading: "lazy" }))),
+      max && fs.length > max ? h("button", { type: "button", class: "fo-foto mais", onclick: () => abrirFoto(ida, max) }, `+${fs.length - max}`) : null);
+  }
+  // ----- mapa (Leaflet 1.9.4 pela cdnjs; tiles do OpenStreetMap) -----
+  let leafP = null, mapaAtual = null;
+  function carregarLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    if (leafP) return leafP;
+    leafP = new Promise((res, rej) => {
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"; document.head.append(css);
+      const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";
+      s.onload = () => (window.L ? res(window.L) : rej(new Error("leaflet"))); s.onerror = () => { leafP = null; rej(new Error("leaflet")); };
+      document.head.append(s);
+    });
+    return leafP;
+  }
+  const corTipo = (t) => (getComputedStyle(document.body).getPropertyValue(`--t-${TIPOS_AG[t] ? t : "outros"}`) || "#9A3B26").trim() || "#9A3B26";
+  async function montarMapa(pontos) {
+    const el = document.getElementById("diario-mapa"), aviso = document.getElementById("diario-mapa-aviso");
+    if (!el) return;
+    if (mapaAtual) { try { mapaAtual.remove(); } catch (e) {} mapaAtual = null; }
+    if (!pontos.length) { el.hidden = true; return; }
+    let L;
+    try { L = await carregarLeaflet(); } catch (e) { el.hidden = true; if (aviso) aviso.textContent = "Não consegui carregar o mapa nesta página. Os locais estão na lista abaixo, com link para o mapa."; return; }
+    const el2 = document.getElementById("diario-mapa");
+    if (el2 !== el || !el.isConnected) return;
+    const mapa = L.map(el, { scrollWheelZoom: false, worldCopyJump: true });
+    mapaAtual = mapa;
+    let ok = 0, falha = 0;
+    const camada = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' });
+    camada.on("tileload", () => { ok++; }); camada.on("tileerror", () => { falha++; });
+    camada.on("load", () => { if (!ok && falha && aviso) aviso.textContent = "O mapa de fundo não carregou nesta página (bloqueio de imagens externas). Os pontos e a lista abaixo continuam valendo; cada local tem link para o mapa."; });
+    camada.addTo(mapa);
+    const lim = [];
+    for (const p of pontos) {
+      const cont = h("div", { class: "fo-pop" }, h("b", null, p.nome), h("br"), p.idas.length === 1 ? "1 ida" : `${p.idas.length} idas`, h("br"), p.idas.slice(0, 4).map((i) => h("span", null, `${fmtDataCurta(i.data)} · ${str(i.titulo).slice(0, 48)}`, h("br"))));
+      L.circleMarker([p.lat, p.lng], { radius: 7 + Math.min(8, p.idas.length * 2), color: "#161412", weight: 2, fillColor: corTipo(p.idas[0].tipo), fillOpacity: .85 }).bindPopup(cont).addTo(mapa);
+      lim.push([p.lat, p.lng]);
+    }
+    if (lim.length === 1) mapa.setView(lim[0], 15); else mapa.fitBounds(lim, { padding: [30, 30], maxZoom: 15 });
+  }
+  function listaLocais(lista) {
+    const por = new Map(), sem = new Map();
+    for (const i of lista) {
+      const nome = str(i.local).split(",")[0].trim();
+      if (!nome) continue;
+      const c = coordDe(i);
+      if (c) { const g = por.get(c.chave) || { ...c, nome, idas: [] }; g.idas.push(i); por.set(c.chave, g); }
+      else { const g = sem.get(nome) || []; g.push(i); sem.set(nome, g); }
+    }
+    return { pontos: [...por.values()].sort((a, b) => b.idas.length - a.idas.length), sem };
+  }
+  const osmLink = (p) => `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lng}#map=16/${p.lat}/${p.lng}`;
+  function vistaMapa(lista) {
+    const { pontos, sem } = listaLocais(lista);
+    setTimeout(() => montarMapa(pontos), 0);
+    return [
+      pontos.length ? h("div", { id: "diario-mapa", class: "fo-mapa", role: "region", "aria-label": "Mapa dos locais das idas" }) : null,
+      h("p", { class: "ob-nota", id: "diario-mapa-aviso", role: "status" }, pontos.length ? "" : "Nenhum local com coordenadas neste filtro."),
+      pontos.length ? h("ul", { class: "fo-locais" }, pontos.map((p) => h("li", null,
+        h("b", null, p.nome), h("span", null, ` · ${p.idas.length} ${p.idas.length === 1 ? "ida" : "idas"}`),
+        h("small", null, [p.endereco, /aprox/.test(p.fonte) ? "posição aproximada" : ""].filter(Boolean).join(" · ")),
+        h("a", { href: osmLink(p), target: "_blank", rel: "noopener" }, "Abrir no OpenStreetMap")))) : null,
+      sem.size ? h("div", { class: "fo-sem" }, h("h4", { class: "mono" }, "Sem coordenadas ainda"),
+        h("p", { class: "ob-nota" }, "A Faixa Oculta acrescenta o local ao mapa (documento agenda/locais) na próxima rodada que o conhecer."),
+        h("ul", { class: "fo-locais" }, [...sem.entries()].map(([n, is]) => h("li", null, h("b", null, n), h("span", null, ` · ${is.length} ${is.length === 1 ? "ida" : "idas"}`))))) : null,
+    ];
+  }
+  // ----- calendário mensal -----
+  function vistaCalendario(lista) {
+    const porDia = new Map();
+    for (const i of lista) { const d = str(i.data); if (d) (porDia.get(d) || porDia.set(d, []).get(d)).push(i); }
+    if (!S.diaMes) S.diaMes = (lista[0] && str(lista[0].data).slice(0, 7)) || isoHoje().slice(0, 7);
+    const [ano, mes] = S.diaMes.split("-").map(Number);
+    const mudar = (n) => { const d = new Date(ano, mes - 1 + n, 1); S.diaMes = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; S.diaSel = null; render(); };
+    const primeiro = new Date(ano, mes - 1, 1), nDias = new Date(ano, mes, 0).getDate(), hj = isoHoje();
+    const cel = [];
+    for (let k = 0; k < primeiro.getDay(); k++) cel.push(h("span", { class: "cal-vazio", "aria-hidden": "true" }));
+    for (let d = 1; d <= nDias; d++) {
+      const iso = `${ano}-${String(mes).padStart(2, "0")}-${String(d).padStart(2, "0")}`, is = porDia.get(iso) || [];
+      const rot = `${d} de ${MESES_L[mes - 1]}${is.length ? `: ${is.length} ${is.length === 1 ? "ida" : "idas"}` : ""}`;
+      if (!is.length) cel.push(h("span", { class: "cal-dia" + (iso === hj ? " hoje" : ""), "aria-label": rot }, String(d)));
+      else cel.push(h("button", { type: "button", class: "cal-dia tem" + (S.diaSel === iso ? " sel" : "") + (iso === hj ? " hoje" : ""), "aria-pressed": String(S.diaSel === iso), "aria-label": rot, "data-dia": iso,
+        onclick: () => { S.diaSel = S.diaSel === iso ? null : iso; render(); } }, String(d), h("span", { class: "cal-pts" }, is.slice(0, 4).map((i) => h("i", { style: `background:var(--t-${TIPOS_AG[i.tipo] ? i.tipo : "outros"})` })))));
+    }
+    const doMes = lista.filter((i) => str(i.data).startsWith(S.diaMes));
+    const sel = S.diaSel ? porDia.get(S.diaSel) || [] : [];
+    return [h("div", { class: "cal" },
+      h("div", { class: "cal-nav" },
+        h("button", { type: "button", class: "btn", "aria-label": "Mês anterior", onclick: () => mudar(-1) }, "←"),
+        h("h4", { class: "fo-mes", style: "border:0;margin:0", "aria-live": "polite" }, `${MESES_L[mes - 1]} ${ano}`),
+        h("button", { type: "button", class: "btn", "aria-label": "Próximo mês", onclick: () => mudar(1) }, "→"),
+        h("button", { type: "button", class: "btn", onclick: () => { S.diaMes = hj.slice(0, 7); S.diaSel = null; render(); } }, "Hoje")),
+      h("div", { class: "cal-grade", role: "group", "aria-label": `Calendário de ${MESES_L[mes - 1]} de ${ano}` }, DSEM.map((d) => h("span", { class: "cal-dow mono", "aria-hidden": "true" }, d)), cel),
+      h("p", { class: "ob-nota" }, `${doMes.length} ${doMes.length === 1 ? "ida" : "idas"} neste mês. Toque num dia marcado para ver.`)),
+      sel.length ? h("div", { class: "fomos" }, sel.map(cardIda)) : null];
+  }
+  // ----- números -----
+  function vistaNumeros(lista, todas, anoRot) {
+    if (!lista.length) return [h("p", { class: "vazio" }, "Sem idas neste filtro.")];
+    const porTipo = {}, casas = {}, porMes = Array(12).fill(0);
+    for (const i of lista) {
+      porTipo[i.tipo] = (porTipo[i.tipo] || 0) + 1;
+      const k = str(i.local).split(",")[0].trim(); if (k) casas[k] = (casas[k] || 0) + 1;
+      const m = Number(str(i.data).slice(5, 7)); if (m >= 1 && m <= 12) porMes[m - 1]++;
+    }
+    const itens = lista.flatMap((i) => arr(i.itens).filter((x) => x.viu !== false && x.nome).map((x) => ({ ...x, tipo: i.tipo })));
+    const nN = lista.map((i) => Number(i.nota) || 0).filter(Boolean), nI = itens.map((x) => Number(x.nota) || 0).filter(Boolean);
+    const med = (a) => (a.length ? (a.reduce((s, v) => s + v, 0) / a.length).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : "–");
+    const maxT = Math.max(...Object.values(porTipo)), maxM = Math.max(1, ...porMes), topCasas = Object.entries(casas).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const fotos = lista.reduce((s, i) => s + fotosDe(i).length, 0);
+    const barra = (rot, n, max, cor) => h("li", null, h("span", null, rot), h("span", { class: "fo-barra", "aria-hidden": "true" }, h("i", { style: `width:${Math.round((n / max) * 100)}%;background:${cor}` })), h("b", null, String(n)));
+    return [h("div", { class: "fo-resumo" },
+      h("div", { class: "fo-tile big" }, h("b", null, String(lista.length)), h("span", null, `${lista.length === 1 ? "ida" : "idas"} ${anoRot}`)),
+      h("div", { class: "fo-tile" }, h("b", null, String(itens.length)), h("span", null, "itens vistos")),
+      h("div", { class: "fo-tile" }, h("b", null, med(nN)), h("span", null, "nota média das noites")),
+      h("div", { class: "fo-tile" }, h("b", null, med(nI)), h("span", null, "nota média dos itens")),
+      h("div", { class: "fo-tile" }, h("b", null, String(Object.keys(casas).length)), h("span", null, "casas diferentes")),
+      h("div", { class: "fo-tile" }, h("b", null, String(fotos)), h("span", null, "fotos"))),
+      h("div", { class: "fo-num-cols" },
+        h("div", null, h("h4", { class: "mono" }, "Por tipo"), h("ul", { class: "fo-barras" }, Object.entries(porTipo).sort((a, b) => b[1] - a[1]).map(([t, n]) => barra(TIPOS_AG[t] || "Outros", n, maxT, `var(--t-${TIPOS_AG[t] ? t : "outros"})`)))),
+        h("div", null, h("h4", { class: "mono" }, "Casas mais frequentadas"), h("ul", { class: "fo-barras" }, topCasas.map(([k, n]) => barra(k, n, topCasas[0][1], "var(--sec-f)")))),
+        h("div", null, h("h4", { class: "mono" }, "Por mês"), h("ul", { class: "fo-barras" }, porMes.map((n, k) => (n ? barra(MESES_L[k], n, maxM, "var(--sec-f)") : null)))))];
+  }
+  function vistaFotos(lista) {
+    const todas = lista.filter((i) => fotosDe(i).length);
+    if (S.modo === "site") return [h("p", { class: "vazio" }, "As fotos do diário ficam na revista do claude.ai (arquivos privados, fora do site público).")];
+    if (!todas.length) return [h("p", { class: "vazio" }, "Nenhuma foto ainda. Use “Adicionar fotos” numa ida, na lista.")];
+    return todas.map((i) => h("section", { class: "fo-gal" }, h("h4", { class: "fo-mes" }, `${str(i.titulo)} · ${fmtDataCurta(i.data)}`), gradeFotos(i)));
+  }
+  const VISTAS_DIA = [["lista", "Lista"], ["calendario", "Calendário"], ["mapa", "Mapa"], ["fotos", "Fotos"], ["numeros", "Números"]];
+  function blocoDiario() {
+    if (!S.agenda) return [h("section", { class: "wrap secao" }, h("div", { class: "sec-head" }, h("span", { class: "num", "aria-hidden": "true" }, "0"), h("h3", null, "diário"), h("p", null, "O diário aparece aqui quando a agenda do Radar chegar.")))];
     const todas = idasTodas();
     const anos = [...new Set(todas.map((i) => str(i.data).slice(0, 4)).filter(Boolean))].sort().reverse();
     const f = S.fIda;
@@ -3636,44 +3924,98 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     const lista = doAno.filter((i) => f.tipo === "todos" || i.tipo === f.tipo);
     const chip = (on, txt, fn, tc) => h("button", { class: "chip" + (tc ? " ag-tc" : ""), type: "button", "aria-pressed": String(on), style: tc ? `--tc:var(--t-${tc});--tcl:var(--tl-${tc})` : null, onclick: () => { fn(); render(); } }, txt);
     const tiposPres = [...new Set(doAno.map((i) => i.tipo))];
-    // Summary, as in the Radar's "Fomos" page.
-    const vistos = lista.flatMap((i) => arr(i.itens).filter((x) => x.viu !== false).map((x) => ({ ...x, tipo: i.tipo })));
-    const porCat = {}; for (const x of vistos) { const r = ITEM_ROT[x.tipo] || "Outros"; porCat[r] = (porCat[r] || 0) + 1; }
-    const casas = {}; for (const i of lista) { const k = str(i.local).split(",")[0].trim(); if (k) casas[k] = (casas[k] || 0) + 1; }
-    const topCasas = Object.entries(casas).sort((a, b) => b[1] - a[1]).slice(0, 3);
-    const rep = {}; for (const i of todas) for (const x of arr(i.itens)) if (x.viu !== false && x.nome) { const k = nrm(x.nome); (rep[k] = rep[k] || { nome: str(x.nome), n: 0 }).n++; }
-    const repetidos = Object.values(rep).filter((r) => r.n > 1).sort((a, b) => b.n - a.n).slice(0, 8);
-    const melhores = vistos.filter((x) => Number(x.nota) >= 5).map((x) => str(x.nome)).slice(0, 6);
-    const notas = lista.map((i) => Number(i.nota) || 0).filter(Boolean);
-    const media = notas.length ? (notas.reduce((a, b) => a + b, 0) / notas.length).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : null;
-    const resumo = lista.length ? h("div", { class: "fo-resumo" },
-      h("div", { class: "fo-tile big" }, h("b", null, String(lista.length)), h("span", null, lista.length === 1 ? "saída" : "saídas")),
-      Object.entries(porCat).map(([k, n]) => h("div", { class: "fo-tile" }, h("b", null, String(n)), h("span", null, k.toLowerCase()))),
-      media ? h("div", { class: "fo-tile" }, h("b", null, media), h("span", null, "nota média das noites")) : null,
-      topCasas.length ? h("div", { class: "fo-tile wide" }, h("span", { class: "ag-lbl" }, "Casas que mais apareceram"), h("p", null, topCasas.map(([k, n]) => `${k} (${n})`).join(" · "))) : null,
-      melhores.length ? h("div", { class: "fo-tile wide" }, h("span", { class: "ag-lbl" }, "Nota 5"), h("p", null, melhores.join(" · "))) : null,
-      repetidos.length ? h("div", { class: "fo-tile wide" }, h("span", { class: "ag-lbl" }, "Vistos mais de uma vez (desde o início)"), h("p", null, repetidos.map((r) => `${r.nome} (${r.n}×)`).join(" · "))) : null) : null;
-    const corpo = [];
-    let mes = "", grupo = null;
-    for (const i of lista) {
-      const dt = agD(i.data), m = dt ? `${MESES_L[dt.getMonth()]} ${dt.getFullYear()}` : "sem data";
-      if (m !== mes) { mes = m; corpo.push(h("h4", { class: "fo-mes" }, m)); grupo = h("div", { class: "fomos" }); corpo.push(grupo); }
-      grupo.append(cardIda(i));
-    }
-    return h("section", { class: "wrap secao", id: "ag-fomos" },
-      h("div", { class: "sec-head" }, h("span", { class: "num", "aria-hidden": "true" }, todas.length), h("h3", null, "fomos"),
-        h("p", null, "O diário do que vocês foram ver, com notas por banda, filme ou obra. Notas altas viram pauta na revista e prioridade no radar.")),
+    const vista = VISTAS_DIA.some((v) => v[0] === S.diaVista) ? S.diaVista : "lista";
+    let corpo;
+    if (vista === "lista") {
+      corpo = [];
+      let mes = "", grupo = null;
+      for (const i of lista) {
+        const dt = agD(i.data), m = dt ? `${MESES_L[dt.getMonth()]} ${dt.getFullYear()}` : "sem data";
+        if (m !== mes) { mes = m; corpo.push(h("h4", { class: "fo-mes" }, m)); grupo = h("div", { class: "fomos" }); corpo.push(grupo); }
+        grupo.append(cardIda(i));
+      }
+      if (!corpo.length) corpo = [h("p", { class: "vazio" }, todas.length ? "Nada neste filtro." : "Nada registrado ainda. Toque em “Fui” num evento da agenda, responda “Vocês foram?” quando aparecer, ou use “Registrar uma ida”.")];
+    } else if (vista === "calendario") corpo = vistaCalendario(lista);
+    else if (vista === "mapa") corpo = vistaMapa(lista);
+    else if (vista === "fotos") corpo = vistaFotos(lista);
+    else corpo = vistaNumeros(lista, todas, f.ano === "tudo" ? "desde o início" : `em ${f.ano}`);
+    const locaisN = new Set(lista.map((i) => coordDe(i)).filter(Boolean).map((c) => c.chave)).size;
+    return [h("section", { class: "wrap secao", id: "diario" },
+      h("div", { class: "sec-head" }, h("span", { class: "num", "aria-hidden": "true" }, String(todas.length)), h("h3", null, "diário"),
+        h("p", null, "O que vocês foram ver, noite a noite: com notas, comentário, fotos, calendário e mapa. O que você registra aqui chega ao radar na próxima sincronização diária.")),
       h("div", { class: "fo-bar" }, h("div", { class: "fo-top" },
         h("button", { type: "button", class: "btn pri", id: "ag-nova-ida", "data-ida-op": "nova", disabled: !S.podeMarcar, onclick: () => abrirEditor(idaEmBranco(), "nova") }, "Registrar uma ida"),
         !S.podeMarcar ? h("span", { class: "dica mono", style: "color:var(--muted)" }, "Entre no claude.ai para registrar") : null),
-      todas.length ? h("div", { class: "fo-filtros" },
-        h("div", { class: "ag-frow" }, h("span", { class: "mono" }, "Ano"),
-          h("div", { class: "ag-filtros", role: "group", "aria-label": "Ano" }, anos.map((a) => chip(f.ano === a, a, () => { f.ano = a; })), chip(f.ano === "tudo", "Tudo", () => { f.ano = "tudo"; }))),
-        h("div", { class: "ag-frow" }, h("span", { class: "mono" }, "O quê"),
+      h("div", { class: "fo-filtros" },
+        h("div", { class: "ag-frow" }, h("span", { class: "mono" }, "Ver"),
+          h("div", { class: "ag-filtros", role: "group", "aria-label": "Vista do diário" }, VISTAS_DIA.map(([k, t]) => chip(vista === k, k === "mapa" ? `${t} (${locaisN})` : t, () => { S.diaVista = k; })))),
+        todas.length ? h("div", { class: "ag-frow" }, h("span", { class: "mono" }, "Ano"),
+          h("div", { class: "ag-filtros", role: "group", "aria-label": "Ano" }, anos.map((a) => chip(f.ano === a, a, () => { f.ano = a; })), chip(f.ano === "tudo", "Tudo", () => { f.ano = "tudo"; }))) : null,
+        todas.length ? h("div", { class: "ag-frow" }, h("span", { class: "mono" }, "O quê"),
           h("div", { class: "ag-filtros", role: "group", "aria-label": "Tipo de ida" }, chip(f.tipo === "todos", "Tudo", () => { f.tipo = "todos"; }),
-            Object.entries(TIPOS_AG).filter(([k]) => tiposPres.includes(k)).map(([k, t]) => chip(f.tipo === k, t, () => { f.tipo = k; }, k))))) : null),
-      resumo,
-      corpo.length ? corpo : h("p", { class: "vazio" }, "Nada registrado ainda. Toque em “Fui” num evento da agenda, responda “Vocês foram?” quando aparecer, ou use “Registrar uma ida”."));
+            Object.entries(TIPOS_AG).filter(([k]) => tiposPres.includes(k)).map(([k, t]) => chip(f.tipo === k, t, () => { f.tipo = k; }, k)))) : null)),
+      ...corpo)];
+  }
+  // ---------- Agenda: "Mandar um evento" (coleção agenda_pedidos; a rotina lê o link, cria o evento no radar e marca "feito") ----------
+  const hashLink = (u) => { let a = 2166136261, b = 5381; for (const ch of u) { const c = ch.charCodeAt(0); a = Math.imul(a ^ c, 16777619) >>> 0; b = (Math.imul(b, 33) ^ c) >>> 0; } return a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0"); };
+  function normLinkPedido(u) {
+    try {
+      const x = new URL(str(u).trim());
+      if (x.protocol !== "https:") return null;
+      for (const k of [...x.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$|igshid$)/i.test(k)) x.searchParams.delete(k);
+      return x.origin.toLowerCase() + x.pathname.replace(/\/+$/, "") + x.search;
+    } catch (e) { return null; }
+  }
+  async function enviarPedidoEvento() {
+    const f = S.pedForm;
+    if (!S.db || S.pedBusy) return;
+    const url = str(f.url).trim(), norm = normLinkPedido(url);
+    if (!url || !norm || url.length > 1500) { S.pedMsg = "Cole um link que comece com https://"; render(); document.getElementById("ped-url")?.focus(); return; }
+    S.pedBusy = true; S.pedMsg = "Enviando…"; render();
+    try {
+      const id = `ap-${hashLink(norm)}`, ref = S.db.doc(`agenda_pedidos/${id}`);
+      if ((await ref.get()).exists) { S.pedMsg = "Este link já foi enviado; veja o estado na lista abaixo."; }
+      else {
+        const doc = { url, estado: "pedido", pedido_em: new Date().toISOString() };
+        if (/^\d{4}-\d{2}-\d{2}$/.test(str(f.data))) doc.data_sugerida = f.data;
+        if (str(f.comentario).trim()) doc.comentario = str(f.comentario).trim().slice(0, 500);
+        await ref.set(doc);
+        S.pedForm = { url: "", data: "", comentario: "" };
+        S.pedMsg = "Enviado. A Faixa Oculta lê o link e põe o evento na agenda em alguns minutos (ou até a rodada das 13h07).";
+        dispararConsumido(id, "agenda");
+      }
+    } catch (e) { S.pedMsg = "Não consegui enviar agora. Tente de novo em instantes."; }
+    S.pedBusy = false; render();
+  }
+  const ROT_PED = { pedido: "em processamento", feito: "feito", "nao-deu": "não deu" };
+  function verNaAgenda(evId) {
+    const ev = arr(S.agenda && S.agenda.eventos).find((e) => e.id === evId);
+    S.agQ = ev ? str(ev.titulo) : str(evId); S.agDispOpen = false; render();
+    document.getElementById("ag-q")?.scrollIntoView({ block: "center" });
+  }
+  function blocoPedidoEvento() {
+    if (!S.db) return null;
+    const f = S.pedForm, lig = (el, k) => { el.addEventListener("input", () => { f[k] = el.value; }); return el; };
+    const iU = lig(h("input", { id: "ped-url", type: "url", inputmode: "url", required: "", placeholder: "https://…", autocomplete: "off", value: f.url }), "url");
+    const iD = lig(h("input", { id: "ped-data", type: "date", value: f.data }), "data");
+    const iC = lig(h("input", { id: "ped-com", type: "text", maxlength: "500", placeholder: "fui convidado, quero ir…", value: f.comentario }), "comentario");
+    const pedidos = arr(S.agPedidos).slice().sort((a, b) => str(b.pedido_em).localeCompare(str(a.pedido_em))).slice(0, 12);
+    return h("div", { class: "ag-pedir", id: "ag-pedir" },
+      h("h3", null, "mandar um evento"),
+      h("p", null, "Cole o link de um show, filme, exposição ou peça. A Faixa Oculta lê a página, acha data e local e põe o evento na agenda."),
+      h("form", { class: "es-form", onsubmit: (e) => { e.preventDefault(); enviarPedidoEvento(); } },
+        campoEs("Link (https)", iU), campoEs("Data (opcional)", iD), campoEs("Comentário (opcional)", iC),
+        h("div", { class: "acts", style: "grid-column:1/-1" }, h("button", { class: "btn pri", type: "submit", disabled: S.pedBusy ? "" : null }, "Mandar"), h("span", { class: "ob-nota", role: "status" }, S.pedMsg))),
+      pedidos.length ? h("ul", { class: "ped-lista", "aria-label": "Eventos mandados" }, pedidos.map((p) => {
+        const est = ROT_PED[p.estado] ? p.estado : "pedido";
+        let host = str(p.url); try { const x = new URL(p.url); host = x.hostname.replace(/^www\./, "") + (x.pathname.length > 1 ? x.pathname.slice(0, 40) : ""); } catch (e) {}
+        return h("li", { class: "ped-" + est },
+          h("span", { class: "pill" }, ROT_PED[est]),
+          safeUrl(p.url) ? h("a", { href: safeUrl(p.url), target: "_blank", rel: "noopener" }, host) : h("span", null, host),
+          p.comentario ? h("small", null, str(p.comentario)) : null,
+          est === "feito" ? h("small", null, p.evento_id ? h("button", { type: "button", class: "ag-tog", onclick: () => verNaAgenda(str(p.evento_id)) }, "Ver o cartão na agenda") : "No radar.", p.fonte_usada ? ` · fonte: ${str(p.fonte_usada)}` : "") : null,
+          est === "nao-deu" ? h("small", null, `Motivo: ${str(p.motivo) || "não informado"}`) : null);
+      })) : null);
   }
   function cardIda(i) {
     const tipo = TIPOS_AG[i.tipo] ? i.tipo : "outros", dt = agD(i.data), nota = Number(i.nota) || 0;
@@ -3688,8 +4030,11 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
           x.obs ? h("span", { class: "ob" }, str(x.obs)) : null, x.viu === false ? null : linkRevista(x.nome)))) : null,
         i.com ? h("p", { class: "cred" }, `Com ${str(i.com).replace(/^com\s+/i, "")}`) : null,
         i.comentario ? h("p", { class: "com" }, str(i.comentario)) : null,
+        gradeFotos(i, 6),
         h("div", { class: "acts" }, safeUrl(i.link) ? h("a", { href: safeUrl(i.link), target: "_blank", rel: "noopener" }, "Link") : null,
-          h("button", { type: "button", class: "btn", "data-ida-op": `ida:${i.id}`, onclick: () => abrirEditor(i, `ida:${i.id}`) }, "Ver e editar"))));
+          S.assets && S.podeMarcar && S.modo !== "site" ? seletorFotos("Adicionar fotos", (fs) => adicionarFotosIda(i, fs), { "data-ida-fotos": i.id }) : null,
+          h("button", { type: "button", class: "btn", "data-ida-op": `ida:${i.id}`, onclick: () => abrirEditor(i, `ida:${i.id}`) }, "Ver e editar")),
+        S.fotoMsg[i.id] ? h("p", { class: "ob-nota", role: "status" }, S.fotoMsg[i.id]) : null));
   }
 
   // "O que o radar entende dos seus gostos": the radar's profile, its sources and the owner's notes.
@@ -3763,13 +4108,20 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
   }
   // Painel por obra dos Melhores do ano: notas da crítica, resenhas resumidas (mesmos campos das leituras dos
   // mensais: fonte, autor, titulo, data, nota, resumo, citacao, url) e matérias para se aprofundar (como `aprofundar` das semanas).
-  function painelObra(o) {
+  function painelObra(o, opts) {
     const p = o && o.painel;
     if (!p) return null;
     const notas = arr(p.notas), resenhas = arr(p.resenhas), mais = arr(p.aprofundar);
     const sobre = str(p.sobre).trim();
     if (!notas.length && !resenhas.length && !mais.length && !sobre) return null;
     const cont = [notas.length ? `${notas.length} ${notas.length === 1 ? "nota" : "notas"}` : "", resenhas.length ? `${resenhas.length} ${resenhas.length === 1 ? "resenha" : "resenhas"}` : "", mais.length ? `${mais.length} ${mais.length === 1 ? "matéria" : "matérias"}` : ""].filter(Boolean).join(" · ");
+    if (opts && opts.pagina) return h("section", { class: "mh-painel" }, h("h3", null, "A crítica"),
+      sobre ? h("p", { class: "es-sobre" }, sobre) : null,
+      notas.length ? [h("h5", null, "Notas da crítica"), h("ul", { class: "mh-notas" }, notas.map((n) => h("li", null,
+        linkExt(n.url, str(n.fonte)), h("span", { class: "lt-nota" }, str(n.nota)), n.via ? h("small", null, `via ${str(n.via)}`) : null)))] : null,
+      resenhas.length ? [h("h5", null, "O que a crítica disse"), h("div", { class: "lc-grid" }, resenhas.map((r) => h("article", { class: "lc" }, ...corpoLeitura({ ...r, resumo: Array.isArray(r.resumo) ? r.resumo : [r.resumo] }, true))))] : null,
+      !notas.length && !resenhas.length && !sobre ? h("p", { class: "vazio" }, "Ainda sem notas nem resenhas.") : null,
+      h("p", { class: "mh-met" }, "Resumos da Faixa Oculta, em paráfrase, com o link para cada texto original."));
     return h("details", { class: "mh-painel", open: sobre && !notas.length && !resenhas.length ? "" : null }, h("summary", null, `Crítica e aprofundamento${cont ? " · " + cont : ""}`),
       sobre ? [h("h5", null, "Sobre"), h("p", { class: "es-sobre" }, sobre)] : null,
       notas.length ? [h("h5", null, "Notas da crítica"), h("ul", { class: "mh-notas" }, notas.map((n) => h("li", null,
@@ -3891,11 +4243,11 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     return idxPainel.get(`${normTxt(info.titulo)}|${normTxt(info.autor)}`) || null;
   }
   const docCons = (id) => arr(S.consumidos).find((d) => d._id === id) || null;
-  async function dispararConsumido(id) {
+  async function dispararConsumido(id, prefixo) {
     try {
       const mcp = await window.claude.use("mcp");
       if (!mcp) return false;
-      await mcp.callTool("Claude Code Remote", "fire_trigger", { trigger_id: ROTINA_OBRAS, text: `consumido: ${id}` });
+      await mcp.callTool("Claude Code Remote", "fire_trigger", { trigger_id: ROTINA_OBRAS, text: `${prefixo || "consumido"}: ${id}` });
       return true;
     } catch (e) { return false; }
   }
@@ -4020,7 +4372,6 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     const novo = !!str(d.pedido_texto);
     const tipoRot = novo && !str(d.tipo) && !str(identDe(d).tipo) ? "" : (TIPOS_CONS.find((t) => t[0] === tipoDe(d)) || [])[1] || "Outros";
     const n = Math.round(Number(d.nota)) || 0;
-    const painel = est === "pronto" || temPainel(d.painel) ? painelObra(d) : null;
     const editar = S.db ? (() => {
       const iT = h("input", { type: "text", value: str(d.titulo), maxlength: "200" }), iA = h("input", { type: "text", value: str(d.autor), maxlength: "200" }),
         iY = h("input", { type: "text", value: str(d.ano), maxlength: "12", inputmode: "numeric" }), iD = h("input", { type: "date", value: str(d.consumido_em) }),
@@ -4048,14 +4399,14 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     return h("article", { class: "es-item", id: `es-${id}` },
       h("div", { class: "es-capa" }, capa({ capa: d.capa, artista: autorDe(d), album: tituloDe(d), _tipo: tipoDe(d) === "album" ? "" : tipoDe(d) })),
       h("div", { class: "es-corpo" },
-        h("div", { class: "mono es-k" }, [tipoRot, d.origem === "externo" ? "de fora" : "da revista"].filter(Boolean).join(" · ")),
+        h("div", { class: "mono es-k" }, [tipoRot, d.origem === "externo" ? "de fora" : "da revista", d.consumido_em ? fmtDataCurta(d.consumido_em) : ""].filter(Boolean).join(" · ")),
         h("h4", null, tituloDe(d)),
         h("p", { class: "quem" }, [autorDe(d), anoCons(d)].filter(Boolean).join(" · ")),
         novo ? h("p", { class: "es-voce" }, `você escreveu: ${str(d.pedido_texto)}`, str(identDe(d).confianca) === "media" ? " · identificação provável" : "") : null,
         n ? h("p", { class: "es-nota", "aria-label": `Nota ${n} de 5` }, estrelas(n)) : null,
         d.comentario ? h("p", { class: "es-com" }, str(d.comentario)) : null,
-        painel, duvida,
-        h("div", { class: "acts" }, aviso, msg ? h("span", { class: "ob-nota" }, msg) : null),
+        duvida,
+        h("div", { class: "acts" }, h("a", { class: "ob-bt", href: `#estante/${encodeURIComponent(id)}` }, "Abrir página"), aviso, msg ? h("span", { class: "ob-nota" }, msg) : null),
         editar));
   }
   // Marcas antigas ("ouvi", "vi", "li") sem documento na estante.
@@ -4084,6 +4435,78 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       h("p", { class: "ob-nota" }, "Filme, livro ou disco que não saiu na revista. Diga só o que é; a Faixa Oculta acha a obra e monta o painel com contexto, crítica e leituras para se aprofundar."),
       h("div", { class: "es-form" }, campoEs("O que é?", iT), campoEs("Tipo (opcional)", sT), campoEs("Consumido em", iD), campoEs("Nota (opcional)", sN), campoEs("Comentário (opcional)", tC)),
       h("div", { class: "acts" }, h("button", { class: "ob-bt", type: "submit", disabled: S.cBusy.__form ? "" : null }, "Adicionar à estante"), S.cFormMsg ? h("span", { class: "ob-nota" }, S.cFormMsg) : null));
+  }
+  // ---------- Estante: página própria de cada item (rota #estante/<id>) ----------
+  // O documento consumidos/<id> pode trazer `pagina` { linha_fina, secoes: [{ titulo, texto: [parágrafos], links: [{ titulo, url, fonte }] }] },
+  // escrita pela rotina (tools/CONSUMIDOS.md). A crítica vem do `painel`.
+  const SEC_PAG = ["O que é", "Análise", "Contexto do gênero", "Influências", "Legado"];
+  const temPagina = (d) => !!(d && d.pagina && typeof d.pagina === "object" && (arr(d.pagina.secoes).length || str(d.pagina.linha_fina).trim()));
+  function secaoTexto(sc, extra) {
+    return h("section", null, h("h3", null, str(sc.titulo)), extra || null,
+      arr(sc.texto).map((p) => h("p", null, str(p))),
+      arr(sc.links).length ? h("ul", null, arr(sc.links).map((l) => h("li", null, linkExt(l.url, str(l.titulo)), l.fonte ? h("small", { class: "mh-met" }, ` · ${str(l.fonte)}`) : null))) : null);
+  }
+  async function pedirAnalise(id) {
+    if (!S.db || S.cBusy[id]) return;
+    S.cBusy[id] = true; S.cMsg[id] = "Encomendando…"; render();
+    try {
+      const ref = S.db.doc(`consumidos/${id}`);
+      const a = await ref.get();
+      if (a.exists) {
+        if (a.data().estado !== "pedido") await ref.update({ estado: "pedido", pedido_em: new Date().toISOString() });
+        S.cMsg[id] = "Análise encomendada; fica pronta em alguns minutos (ou até a rodada das 13h07).";
+        render();
+        dispararConsumido(id);
+      }
+    } catch (e) { S.cMsg[id] = "Não consegui registrar o pedido agora. Tente de novo em instantes."; }
+    S.cBusy[id] = false; render();
+  }
+  function blocoEstantePag() {
+    const id = S.esAberto;
+    const voltar = h("a", { class: "ob-bt", href: "#estante" }, "← Estante");
+    if (!S.loaded.consumidos) return [h("section", { class: "wrap ob-pg" }, voltar, estado("abrindo a página", "A página aparece aqui assim que a estante responder."))];
+    const d = docCons(id);
+    if (!d) return [h("section", { class: "wrap ob-pg" }, voltar, h("h2", null, "página não encontrada"), h("p", { class: "quem" }, "Este item não está na estante."))];
+    const pg = temPagina(d) ? d.pagina : null;
+    const est = str(d.estado), msg = S.cMsg[id];
+    const tipoRot = (TIPOS_CONS.find((t) => t[0] === tipoDe(d)) || [])[1] || "Outros";
+    const n = Math.round(Number(d.nota)) || 0;
+    const sobre = new Map(arr(pg && pg.secoes).map((s) => [normTxt(s.titulo), s]));
+    const ordem = [...SEC_PAG, "Para ir além", "A crítica"].map(normTxt);
+    const extras = arr(pg && pg.secoes).filter((s) => !ordem.includes(normTxt(s.titulo)));
+    const painel = d.painel && typeof d.painel === "object" ? d.painel : null;
+    const aprof = arr(painel && painel.aprofundar);
+    const alem = sobre.get(normTxt("Para ir além"));
+    const urlsAlem = new Set(arr(alem && alem.links).map((l) => str(l.url)));
+    const aprofExtra = aprof.filter((a) => !urlsAlem.has(str(a.url)));
+    const criticaEl = painel ? painelObra(d, { pagina: true }) : null;
+    const gerar = S.db
+      ? (est === "pedido"
+        ? h("p", { class: "ob-nota" }, "Análise em preparo. ", h("button", { class: "ob-bt", type: "button", onclick: () => { S.cMsg[id] = MSG_PEDIDO; render(); dispararConsumido(id); } }, "Pedir de novo"))
+        : est === "duvida" ? h("p", { class: "ob-nota" }, "Antes, diga qual é a obra no cartão da estante.")
+        : h("button", { class: "ob-bt", type: "button", disabled: S.cBusy[id] ? "" : null, onclick: () => pedirAnalise(id) }, "Gerar análise completa"))
+      : h("p", { class: "ob-nota" }, "Para gerar a análise completa, use ", h("a", { href: URL_ARTEFATO, target: "_blank", rel: "noopener" }, "a revista no claude.ai"), ".");
+    return [h("article", { class: "wrap ob-pg es-pg" }, voltar,
+      h("div", { class: "kicker mono", style: "margin-top:16px" }, [tipoRot, d.origem === "externo" ? "de fora" : "da revista", d.consumido_em ? `na estante em ${fmtData(d.consumido_em)}` : ""].filter(Boolean).join(" · ")),
+      h("h2", null, tituloDe(d)),
+      h("p", { class: "quem" }, [autorDe(d), anoCons(d)].filter(Boolean).join(" · ")),
+      h("div", { class: "ob-capa" }, capa({ capa: d.capa, artista: autorDe(d), album: tituloDe(d), _tipo: tipoDe(d) === "album" ? "" : tipoDe(d) })),
+      n ? h("p", { class: "es-nota", "aria-label": `Sua nota: ${n} de 5` }, "Sua nota ", estrelas(n)) : null,
+      d.comentario ? h("p", { class: "es-com" }, str(d.comentario)) : null,
+      pg && str(pg.linha_fina).trim() ? h("p", { class: "lede" }, str(pg.linha_fina)) : null,
+      pg ? h("p", { class: "ob-aviso" }, "Aviso: esta página tem spoilers. A análise fala do enredo, das cenas e do desfecho, pensando em quem já consumiu a obra.") : null,
+      SEC_PAG.map((t) => { const sc = sobre.get(normTxt(t)); return sc ? secaoTexto({ ...sc, titulo: t }) : null; }),
+      extras.map((sc) => secaoTexto(sc)),
+      criticaEl,
+      alem || aprofExtra.length ? h("section", null, h("h3", null, "Para ir além"),
+        alem ? arr(alem.texto).map((p) => h("p", null, str(p))) : null,
+        alem && arr(alem.links).length ? h("ul", null, arr(alem.links).map((l) => h("li", null, linkExt(l.url, str(l.titulo)), l.fonte ? h("small", { class: "mh-met" }, ` · ${str(l.fonte)}`) : null))) : null,
+        aprofExtra.length ? h("ul", { class: "estante" }, aprofExtra.map((a) => h("li", null, h("span", { class: "tp" }, str(a.tipo)), linkExt(a.url, str(a.titulo)),
+          h("small", null, [str(a.fonte), str(a.autor), a.data ? fmtDataCurta(a.data) : ""].filter(Boolean).join(" · "))))) : null) : null,
+      !pg ? h("section", null, h("h3", null, "Análise completa"),
+        h("p", null, painel ? "Esta obra tem só o painel da crítica. A análise completa traz o conteúdo por dentro, o contexto do gênero, as influências, o legado e leituras para ir além." : "Esta obra ainda não tem página. A análise completa traz o conteúdo por dentro, o contexto do gênero, as influências, o legado, a crítica e leituras para ir além."),
+        h("div", { class: "acts" }, gerar, msg ? h("span", { class: "ob-nota" }, msg) : null)) : null,
+      h("p", { class: "mh-met" }, pg ? `Página montada pela Faixa Oculta com fontes lidas${d.atualizado ? `, atualizada em ${fmtDataCurta(d.atualizado)}` : ""}; links para os textos originais.` : "Resumos da Faixa Oculta, em paráfrase, com o link para cada texto original."))];
   }
   function blocoEstante() {
     const head = h("div", { class: "sec-head" }, h("span", { class: "num", "aria-hidden": "true" }, h("span", { class: "dot" })), h("h3", null, "estante"), h("p", null, "O que já vimos, lemos e ouvimos, com o painel da crítica de cada item."));
@@ -4418,9 +4841,9 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       document.getElementById("edsel-wrap").hidden = true;
       const s = semanaAtual();
       const dd = diaAtual();
-      document.getElementById("edline").textContent = S.aba === "hoje" && dd ? `Boletim de ${rotuloBoletim(dd)}` : S.aba === "agenda" ? "Agenda do Rio" : S.aba === "arquivo" ? "Arquivo" : S.aba === "estante" ? "Estante" : S.aba === "melhores" ? (S.obraAberta ? "Página da obra" : "Melhores do ano")
+      document.getElementById("edline").textContent = S.aba === "hoje" && dd ? `Boletim de ${rotuloBoletim(dd)}` : S.aba === "agenda" ? "Agenda do Rio" : S.aba === "arquivo" ? "Arquivo" : S.aba === "diario" ? "Diário das idas" : S.aba === "estante" ? (S.esAberto ? "Página do item" : "Estante") : S.aba === "melhores" ? (S.obraAberta ? "Página da obra" : "Melhores do ano")
         : (S.aba === "noticias" || S.aba === "temas") && s ? `Semana de ${fmtPeriodo(s.inicio, s.fim)}` : "Edição do mês";
-      const partes = S.obraAberta ? blocoObra() : S.aba === "hoje" ? blocoHoje() : S.aba === "agenda" ? blocoAgenda() : S.aba === "arquivo" ? blocoArquivo() : S.aba === "melhores" ? blocoMelhores() : S.aba === "estante" ? blocoEstante() : S.aba === "noticias" ? blocoNoticias() : S.aba === "temas" ? blocoTemas()
+      const partes = S.obraAberta ? blocoObra() : S.aba === "estante" && S.esAberto ? blocoEstantePag() : S.aba === "diario" ? blocoDiario() : S.aba === "hoje" ? blocoHoje() : S.aba === "agenda" ? blocoAgenda() : S.aba === "arquivo" ? blocoArquivo() : S.aba === "melhores" ? blocoMelhores() : S.aba === "estante" ? blocoEstante() : S.aba === "noticias" ? blocoNoticias() : S.aba === "temas" ? blocoTemas()
         : S.aba === "filmes" ? blocoRevista(REVISTAS.cinema, () => blocoCultura(["filme", "serie"], "filmes e séries", "Poucos e curtos, para caber na semana.", ["Quero ver", "Vi"]))
         : blocoRevista(REVISTAS.livros, () => blocoCultura(["livro"], "livros", "Livros curtos, de ficção e não ficção.", ["Quero ler", "Li"]));
       main.append(...partes.filter(Boolean));
@@ -4721,7 +5144,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
   }
 
   try { const f = localStorage.getItem("fo-filtro"); if (f) S.filtro = f; const a = localStorage.getItem("fo-aba"); if (ABAS.some(([k]) => k === a)) S.aba = a; } catch (e) {}
-  try { const ho = decodeURIComponent(location.hash.slice(1)); if (ho.startsWith("obra/")) { S.obraAberta = ho.slice(5); S.aba = "melhores"; S.hashLido = true; } } catch (e) {}
+  try { const ho = decodeURIComponent(location.hash.slice(1)); if (ho.startsWith("obra/")) { S.obraAberta = ho.slice(5); S.aba = "melhores"; S.hashLido = true; } else if (ho.startsWith("estante/")) { S.esAberto = ho.slice(8); S.aba = "estante"; S.hashLido = true; } } catch (e) {}
   try { let hsh = location.hash.slice(1); if (hsh === "temas") hsh = "noticias"; if (ABAS.some(([k]) => k === hsh)) { S.aba = hsh; S.hashLido = true; } } catch (e) {}
   renderAbas();
   document.getElementById("dlg-ida").addEventListener("close", aposFecharEditor);
@@ -4733,7 +5156,9 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
   window.addEventListener("hashchange", () => {
     let ho = ""; try { ho = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
     if (ho.startsWith("obra/")) { if (S.aberto) fecharLeitura(); S.obraAberta = ho.slice(5); S.aba = "melhores"; render(); window.scrollTo(0, 0); return; }
+    if (ho.startsWith("estante/")) { if (S.aberto) fecharLeitura(); S.esAberto = ho.slice(8); S.aba = "estante"; render(); window.scrollTo(0, 0); return; }
     if (S.obraAberta) { S.obraAberta = null; if (ABAS.some(([a]) => a === ho)) { trocarAba(ho); return; } render(); return; }
+    if (S.esAberto) { S.esAberto = null; if (ABAS.some(([a]) => a === ho)) { trocarAba(ho); return; } render(); window.scrollTo(0, 0); return; }
     let k = location.hash.slice(1); if (k === "temas") k = "noticias"; if (k !== S.aba && ABAS.some(([a]) => a === k)) { if (S.aberto) fecharLeitura(); trocarAba(k); } });
   document.getElementById("dock-fechar").addEventListener("click", () => { pararFila(); tocando.url = null; document.getElementById("dock-frame").replaceChildren(); desenharPlayer(); render(); });
   document.getElementById("dock-ant").addEventListener("click", () => proxFila(-1));
@@ -4763,6 +5188,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       S.agenda = (b.agenda && b.agenda.atual) || null;
       S.agArtistas = (b.agenda && b.agenda.artistas && b.agenda.artistas.mapa) || {};
       S.agArtistasYT = (b.agenda && b.agenda.artistas && b.agenda.artistas.youtube) || {};
+      S.locais = (b.agenda && b.agenda.locais) || {};
       S.loaded.agenda = true;
       try { S.comentarios = JSON.parse(localStorage.getItem("fo-comentarios") || "{}") || {}; } catch (e) { S.comentarios = {}; }
       try { S.marcasEm = JSON.parse(localStorage.getItem("fo-marcas-em") || "{}") || {}; } catch (e) { S.marcasEm = {}; }
@@ -4793,6 +5219,9 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     snapList("dias", "dias", (a, b) => chaveDia(b).localeCompare(chaveDia(a)));
     for (const c of COLS_REV) snapList(c, c);
     db.doc("agenda/atual").onSnapshot((d) => { S.agenda = d.exists ? d.data() : null; S.loaded.agenda = true; indices = null; render(); }, () => { S.loaded.agenda = true; render(); });
+    db.doc("agenda/locais").onSnapshot((d) => { S.locais = d.exists ? d.data() : {}; render(); }, () => {});
+    db.collection("agenda_pedidos").onSnapshot((snap) => { S.agPedidos = snap.docs.map((d) => ({ ...d.data(), _id: d.id })); render(); }, () => {});
+    try { S.assets = await window.claude.use("assets"); } catch (e) { S.assets = null; }
     db.doc("agenda/artistas").onSnapshot((s) => { const a = s.data() || {}; S.agArtistas = a.mapa || {}; S.agArtistasYT = a.youtube || {}; render(); }, () => {});
     const user = await window.claude.use("user");
     const uid = user ? await user.id() : null;

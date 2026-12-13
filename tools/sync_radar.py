@@ -21,6 +21,8 @@ Usage:
                                 than the radar's copy. radar_idas_del.json: ids he deleted there (estado.idas_del).
             radar_notas.json    {nota_id: {texto, em}} taste notes he typed in the magazine (estado.notas_novas) that
                                 the radar does not have yet.
+          An edited ida is copied whole (minus "id"), so new fields such as `fotos` (list of 32-hex asset ids he uploaded in the
+          magazine's diary) travel to the radar with no change here.
           These are Fabio's own entries typed in the magazine, which replaces the Radar page; the sync only copies
           them. It never creates, edits or deletes radar idas/notas on its own.
           Comments typed in the magazine's agenda (estado.comentarios {key: {texto, em}}) go back to the radar
