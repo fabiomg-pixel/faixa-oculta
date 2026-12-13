@@ -579,6 +579,8 @@ a.ag-ref:hover, a.ag-ref:focus-visible { background: var(--ink); color: var(--pa
 .ag-pick.quero h5::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--tcl); margin-right: var(--sp-1); vertical-align: 1px; }
 .ag-pick.rec { border-left: var(--bw-rule) solid var(--tcl); padding-left: var(--sp-1); }
 .ag-sess { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.ag-cred { margin: 0; font: 500 11px/1.35 var(--f-mono); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+.ag-sess-ev { margin-block: 2px; }
 .ag-sess li { display: flex; flex-wrap: wrap; gap: 0 var(--sp-1); align-items: baseline; font-size: 13px; line-height: 1.35; min-width: 0; }
 .ag-sess .d { font-weight: 700; white-space: nowrap; }
 .ag-sess .l { min-width: 0; color: var(--muted); }
@@ -2673,6 +2675,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
   // Used by the semana tab and the cross-links: the next date of an event, or null when it is over.
   function datasDoEvento(ev) {
     const out = [];
+    for (const s of arr(ev.sessoes)) if (s.data) out.push({ data: s.data, hora: s.hora, local: s.local || ev.local, pick: ev });
     for (const p of arr(ev.destaques)) for (const s of arr(p.sessoes)) if (s.data) out.push({ data: s.data, hora: s.hora, local: s.local || p.local, pick: p });
     for (const d of arr(ev.dias)) if (d.data) out.push({ data: d.data, hora: d.hora, local: d.local, dia: d });
     return out.sort((a, b) => (a.data + (a.hora || "")).localeCompare(b.data + (b.hora || "")));
@@ -2712,10 +2715,11 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     const n = new Date(); return m + 180 > n.getHours() * 60 + n.getMinutes();
   }
   function agProxSessao(p) { const xs = arr(p.sessoes).filter(agSessaoFutura).map((x) => agD(x.data).getTime() + (agMin(x.hora) ?? 0) * 6e4); return xs.length ? Math.min(...xs) : Infinity; }
-  function agDetalhada(ev) { return arr(ev.destaques).some((d) => arr(d.sessoes).length || d.temporada) || arr(ev.dias).length > 0; }
+  function agDetalhada(ev) { return arr(ev.sessoes).length > 0 || arr(ev.destaques).some((d) => arr(d.sessoes).length || d.temporada) || arr(ev.dias).length > 0; }
   function agSessoesNaJanela(ev) {
     const j = agJanela(), t = agHoje();
-    return arr(ev.destaques).some((d) => arr(d.sessoes).some((x) => agSessaoFutura(x) && agNaJanela(x.data)) || (d.temporada && (!d.fim || agD(d.fim) >= t) && (!d.inicio || !j || agD(d.inicio) <= j.b)))
+    return arr(ev.sessoes).some((x) => agSessaoFutura(x) && agNaJanela(x.data))
+      || arr(ev.destaques).some((d) => arr(d.sessoes).some((x) => agSessaoFutura(x) && agNaJanela(x.data)) || (d.temporada && (!d.fim || agD(d.fim) >= t) && (!d.inicio || !j || agD(d.inicio) <= j.b)))
       || arr(ev.dias).some((x) => agNaJanela(x.data) && agD(x.data) >= t);
   }
   const emTij = (t) => /tijuca|vila isabel|grajaú|grajau|maracanã|maracana|andaraí|andarai|praça da bandeira|praca da bandeira|alto da boa vista|usina/i.test(str(t));
@@ -2728,7 +2732,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     for (const c of campos) { const v = x[c]; if (v == null) continue; if (Array.isArray(v)) o.push(v.map(j).join(" ")); else if (typeof v === "object") o.push(Object.values(v).map(j).join(" ")); else o.push(str(v)); }
     return agNorm(o.join(" "));
   }
-  const CAMPOS_EV = ["titulo", "local", "bairro", "cidade", "quando", "artistas", "sobre", "porque", "fonte", "tituloDestaques"];
+  const CAMPOS_EV = ["titulo", "local", "bairro", "cidade", "quando", "artistas", "sobre", "porque", "fonte", "tituloDestaques", "mostra", "diretor", "origem", "temporada"];
   const CAMPOS_PICK = ["titulo", "diretor", "ano", "origem", "mostra", "local", "artistas", "sobre", "porque", "temporada", "tituloBusca"];
   const agCasa = (txt, ts) => ts.every((t) => txt.includes(t));
   const txtEv = (ev) => `${agJuntar(ev, CAMPOS_EV)} ${agNorm(TIPOS_AG[ev.tipo])} ${agNorm(REG_AG[ev.regiao])} ${agJuntar(ev, ["reviews"])}`;
@@ -2757,7 +2761,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     const t = agHoje(), fim = agD(ev.fim) || agD(ev.inicio), ini = agD(ev.inicio);
     if (fim) { const df = agDias(t, fim); if (df <= 3) s += 15; else if (df <= 7) s += 8; }
     if (ini && agDias(t, ini) > 30) s -= 10;
-    if (agDetalhada(ev)) { const prox = Math.min(...arr(ev.destaques).map(agProxSessao), Infinity); const k = prox === Infinity ? 99 : Math.floor((prox - t) / 864e5); if (k === 0) s += 40; else if (k === 1) s += 20; }
+    if (agDetalhada(ev)) { const prox = Math.min(agProxSessao(ev), ...arr(ev.destaques).map(agProxSessao), Infinity); const k = prox === Infinity ? 99 : Math.floor((prox - t) / 864e5); if (k === 0) s += 40; else if (k === 1) s += 20; }
     if (r === "quero") s += 200; if (r === "talvez") s += 20;
     return s;
   }
@@ -2938,6 +2942,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     let art = ev.artistas;
     if (!art && ev.tipo === "musica" && !ev.destaques && !ev.dias && str(ev.titulo).length < 40 && !/[:(]/.test(str(ev.titulo))) art = [ev.titulo];
     const a = linhaArtistas(art); if (a) out.push(a);
+    if (ev.tipo === "cinema" && ev.refs !== false && !arr(ev.destaques).length && ev.diretor) out.push(linhaFilme(ev));
     const chips = [], buscar = () => agRef("Buscar", AGU.web(`${str(ev.titulo)} ${cidadeDe(ev)}`));
     if (["artes", "teatro", "festival", "outros", "livros", "erudita"].includes(ev.tipo) && !arr(ev.destaques).some((d) => d.refs !== false && d.titulo)) chips.push(buscar());
     else if (["artes", "festival", "outros", "livros", "erudita"].includes(ev.tipo)) chips.push(buscar());
@@ -2948,6 +2953,27 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     return out.length ? h("div", { class: "ag-mets" }, out) : null;
   }
   function agRotulo(s, hora) { const d = agD(s); if (!d) return str(s); const k = agDias(agHoje(), d); return `${k === 0 ? "hoje" : k === 1 ? "amanhã" : DSEM[d.getDay()]}, ${agCurta(d)}${hora ? " " + str(hora).toLowerCase() : ""}`; }
+
+  // One session row (date, place, note, buy link, map), shared by picks and by events that carry their own `sessoes`.
+  function liSessao(ev, s) {
+    const esg = s.status === "esgotado";
+    return h("li", null,
+      h("span", { class: "d" + (esg ? " off" : "") }, agRotulo(s.data, s.hora)),
+      h("span", { class: "l" + (esg ? " off" : "") }, [s.local, s.bairro].map(str).filter(Boolean).join(", ") + (s.obs ? ` (${str(s.obs)})` : "")),
+      esg ? h("span", { class: "esg" }, "esgotado") : safeUrl(s.link) ? h("a", { href: safeUrl(s.link), target: "_blank", rel: "noopener" }, "Comprar") : null,
+      h("a", { class: "mapa", href: AGU.mapa([s.local, s.bairro, cidadeDe(ev)].map(str).filter(Boolean).join(", ")), target: "_blank", rel: "noopener", title: "Ver no mapa" }, "mapa"));
+  }
+  // An event is one card: its own sessions (a show, a play's run, a film's screenings) sit inside it.
+  function sessoesDoEvento(ev) {
+    const ss = arr(ev.sessoes).filter(agSessaoFutura).filter((s) => agNaJanela(s.data)).sort((a, b) => (str(a.data) + str(a.hora)).localeCompare(str(b.data) + str(b.hora)));
+    return ss.length ? h("ul", { class: "ag-sess ag-sess-ev" }, ss.map((s) => liSessao(ev, s))) : null;
+  }
+  // Credits line of a single-event card (film, book or mostra), as the pick rows showed it.
+  function credEvento(ev) {
+    if (arr(ev.destaques).length) return null;
+    const c = [ev.diretor, ev.ano, ev.origem, ev.duracao ? `${str(ev.duracao)} min`.replace(/ min min$/, " min") : null, ev.mostra].map(str).filter(Boolean).join(", ");
+    return c ? h("p", { class: "ag-cred" }, c) : null;
+  }
 
   // Picks ("O que ver para você") with their sessions, and festival days, laid out as a tight grid of rows.
   // Secondary detail (synopses, metrics, reviews, film links) waits behind the card's "Detalhes" toggle (S.agInfo).
@@ -2976,14 +3002,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
           info ? blocoMetricas(d) : null,
           d.porque ? h("p", { class: "pw" }, str(d.porque)) : null,
           d.temporada ? h("p", { class: "pw" }, h("b", null, "Temporada: "), str(d.temporada), safeUrl(d.link) ? " " : null, safeUrl(d.link) ? h("a", { href: safeUrl(d.link), target: "_blank", rel: "noopener" }, "Ingressos") : null) : null,
-          d.sessoes.length ? h("ul", { class: "ag-sess" }, d.sessoes.map((s) => {
-            const esg = s.status === "esgotado";
-            return h("li", null,
-              h("span", { class: "d" + (esg ? " off" : "") }, agRotulo(s.data, s.hora)),
-              h("span", { class: "l" + (esg ? " off" : "") }, [s.local, s.bairro].map(str).filter(Boolean).join(", ") + (s.obs ? ` (${str(s.obs)})` : "")),
-              esg ? h("span", { class: "esg" }, "esgotado") : safeUrl(s.link) ? h("a", { href: safeUrl(s.link), target: "_blank", rel: "noopener" }, "Comprar") : null,
-              h("a", { class: "mapa", href: AGU.mapa([s.local, s.bairro, cidadeDe(ev)].map(str).filter(Boolean).join(", ")), target: "_blank", rel: "noopener", title: "Ver no mapa" }, "mapa"));
-          })) : null,
+          d.sessoes.length ? h("ul", { class: "ag-sess" }, d.sessoes.map((s) => liSessao(ev, s))) : null,
           comArt || info ? refsDoPick(ev, d) : null,
           linkRevista(...arr(d.artistas), d.titulo, d.tituloBusca),
           (() => { const m = marcasAgenda(key, true); m.append(h("button", { type: "button", class: "ag-btn-convite mini mono", title: "Criar convite para esta atração", onclick: () => abrirConvite(ev, d) }, "✉️ Convidar")); return m; })(),
@@ -3032,6 +3051,8 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     let sessoes = [];
     if (d && arr(d.sessoes).length) {
       sessoes = arr(d.sessoes);
+    } else if (arr(ev.sessoes).length) {
+      sessoes = arr(ev.sessoes);
     } else if (arr(ev.destaques).length) {
       for (const pick of ev.destaques) {
         if (arr(pick.sessoes).length) sessoes.push(...pick.sessoes);
@@ -3050,8 +3071,8 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
     }
     artistas = [...new Set(artistas.map(str).filter(Boolean))];
 
-    const preco = str((d && d.sessoes && d.sessoes[0] && d.sessoes[0].obs) || d?.preco || ev.preco || "");
-    const linkIngresso = safeUrl((d && d.sessoes && d.sessoes[0] && d.sessoes[0].link) || d?.link || ev.link || "");
+    const preco = str((d && d.sessoes && d.sessoes[0] && d.sessoes[0].obs) || d?.preco || ev.preco || (!d && ev.sessoes && ev.sessoes[0] && ev.sessoes[0].obs) || "");
+    const linkIngresso = safeUrl((d && d.sessoes && d.sessoes[0] && d.sessoes[0].link) || d?.link || ev.link || (ev.sessoes && ev.sessoes[0] && ev.sessoes[0].link) || "");
     const linkMapa = AGU.mapa(`${local}, ${bairro}, Rio de Janeiro`);
     const linkTrailer = safeUrl(d?.trailer || ev.trailer || "");
     const reviews = d?.reviews || ev.reviews || null;
@@ -3216,7 +3237,9 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       h("div", { class: "ag-corpo" },
         h("h3", null, link ? h("a", { href: link, target: "_blank", rel: "noopener", title: "Abrir a página do evento" }, str(ev.titulo)) : str(ev.titulo)),
         onde || REG_AG[ev.regiao] ? h("p", { class: "ag-onde" }, onde, REG_AG[ev.regiao] ? h("span", { class: "reg" }, REG_AG[ev.regiao]) : null) : null,
+        credEvento(ev),
         quando ? h("p", { class: "ag-quando" }, quando) : null,
+        sessoesDoEvento(ev),
         ev.porque ? h("p", { class: "ag-porque" }, str(ev.porque)) : null,
         ev.sobre ? h("p", { class: "ag-sobre" + (info ? "" : " clamp") }, str(ev.sobre)) : null,
         info ? blocoMetricas(ev) : null,
