@@ -4595,6 +4595,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
           h("h4", null, str(o.titulo)),
           h("p", { class: "quem" }, [o.autor, o.ano, o.pais].map(str).filter(Boolean).join(" · ")),
           chipsL.length ? (opc.recolhe ? h("details", { class: "mh-pos" }, h("summary", null, `Posições nas ${chipsL.length} listas`), h("div", { class: "mh-chips", "aria-label": "Nas listas" }, chipsL.map(chipLista))) : h("div", { class: "mh-chips", "aria-label": "Nas listas" }, chipsL.map(chipLista))) : null,
+          o.selo ? h("p", { class: "mh-met" }, str(o.selo)) : null,
           o.texto ? h("p", { class: "txt" }, str(o.texto)) : null,
           o.onde ? h("div", { class: "onde-l" }, str(o.onde)) : null,
           arr(o.resenha).length || o.recepcao ? h("details", null, h("summary", null, "Ler a análise"),
@@ -4606,6 +4607,31 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
             safeUrl(o.ouvir) ? h("a", { href: safeUrl(o.ouvir), target: "_blank", rel: "noopener" }, a.id === "musica" ? "Bandcamp" : "Ouvir") : null,
             safeUrl(o.fonte) ? h("a", { href: safeUrl(o.fonte), target: "_blank", rel: "noopener" }, "Fonte") : null),
           a.id === "musica" ? linksMelhores(o) : null));
+  }
+  // Recortes da área de música (documento auxiliar tipo_doc "recortes"): seções curadas, fora da pontuação.
+  function blocoRecorte(s, nomeLista, n) {
+    const refs = arr(s._refs);
+    const nomes = new Map([...nomeLista, ...refs.map((l) => [str(l.id), str(l.nome) || str(l.veiculo)])]);
+    const a = { id: str(s.area) || "musica" };
+    const corpo = [];
+    if (s.abertura) corpo.push(h("p", { class: "lede", style: "max-width:40em" }, str(s.abertura)));
+    if (s.criterio) corpo.push(h("p", { class: "mh-met" }, h("b", null, "Critério. "), str(s.criterio)));
+    if (arr(s.obras).length) corpo.push(h("ol", { class: "mh-rank" }, arr(s.obras).map((o, k) => cartaoMh(o, k, a, nomes, { recolhe: arr(o.listas).length > 4 }))));
+    if (s.mais && arr(s.mais.itens).length) corpo.push(h("h4", { class: "kicker mono", style: "margin:28px 0 6px" }, str(s.mais.titulo || "Mais")),
+      h("ol", { class: "mh-rank" }, arr(s.mais.itens).map((it) => linhaAmpliado(it, nomes, a, null))));
+    const lg = s.lista_genero ? refs.find((l) => str(l.id) === str(s.lista_genero)) : null;
+    if (lg && arr(lg.top).length) corpo.push(h("details", { class: "mh-lista", style: "margin-top:24px" },
+      h("summary", null, `Contraponto: ${str(lg.nome)} (os ${arr(lg.top).length} primeiros)`),
+      h("ol", null, arr(lg.top).map((t) => h("li", { value: t.pos || null }, h("b", null, str(t.titulo)), t.autor ? `, ${str(t.autor)}` : ""))),
+      safeUrl(lg.url) ? h("a", { href: safeUrl(lg.url), target: "_blank", rel: "noopener" }, "Ver a lista completa") : null));
+    const citadas = new Set(arr(s.obras).flatMap((o) => arr(o.listas).map((x) => str(x.lista))));
+    const usadas = refs.filter((l) => citadas.has(str(l.id)));
+    if (usadas.length) corpo.push(h("div", { style: "margin-top:20px" }, h("h4", { class: "kicker mono" }, "Listas consultadas"),
+      h("ul", { class: "mh-met" }, usadas.map((l) => h("li", null, safeUrl(l.url) ? h("a", { href: safeUrl(l.url), target: "_blank", rel: "noopener" }, str(l.nome)) : str(l.nome),
+        `${l.data ? " · " + fmtDataCurta(l.data) : ""}${l.ranqueada === false ? " · sem ranking" : ""}`)))));
+    return h("section", { class: "secao", id: `mh-${str(s.id)}` }, h("div", { class: "wrap" },
+      h("div", { class: "sec-head" }, h("span", { class: "num", "aria-hidden": "true" }, secaoNum(n)), h("h3", null, str(s.titulo)), h("p", null, str(s.sub || ""))),
+      ...corpo));
   }
   // Linha curta do consenso ampliado (obras que já aparecem em cartão ou que ficam entre o 11º e o 20º).
   function linhaAmpliado(it, nomeLista, a, det) {
@@ -4642,7 +4668,7 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
       h("h2", null, str(ed.manchete || ed.titulo)),
       ed.editorial ? h("p", { class: "lede" }, str(ed.editorial)) : null,
       ed.metodo ? h("p", { class: "mh-met" }, h("b", null, "Como lemos as listas. "), str(ed.metodo)) : null,
-      areas.length ? h("nav", { class: "mh-areas", "aria-label": "Áreas" }, areas.map((a) => h("a", { href: `#mh-${str(a.id)}`, onclick: (e) => { e.preventDefault(); document.getElementById(`mh-${str(a.id)}`)?.scrollIntoView({ behavior: "smooth" }); } }, str(a.titulo)))) : null));
+      areas.length ? h("nav", { class: "mh-areas", "aria-label": "Áreas" }, [...areas, ...auxs.filter((e) => e.tipo_doc === "recortes").flatMap((e) => arr(e.secoes))].map((a) => h("a", { href: `#mh-${str(a.id)}`, onclick: (e) => { e.preventDefault(); document.getElementById(`mh-${str(a.id)}`)?.scrollIntoView({ behavior: "smooth" }); } }, str(a.titulo)))) : null));
     if (listas.length) partes.push(h("section", { class: "wrap secao", id: "mh-placar" },
       h("div", { class: "sec-head" }, h("span", { class: "num", "aria-hidden": "true" }, "00"), h("h3", null, "as listas"), h("p", null, "Quais listas já saíram e quais ainda esperamos.")),
       h("ul", { class: "mh-placar" }, principaisL.map((l) => h("li", null,
@@ -4688,6 +4714,8 @@ dialog.leitura:fullscreen .l-corpo, dialog.leitura.fs-lt .l-corpo { max-width: 7
         h("div", { class: "sec-head" }, h("span", { class: "num", "aria-hidden": "true" }, secaoNum(i + 1)), h("h3", null, str(a.titulo)), h("p", null, str(a.sub || ""))),
         ...corpo)));
     });
+    const recortes = auxs.filter((e) => e.tipo_doc === "recortes").flatMap((e) => arr(e.secoes).map((s) => ({ ...s, _refs: arr(e.listas_ref) })));
+    recortes.forEach((s, i) => partes.push(blocoRecorte(s, nomeLista, areas.length + i + 1)));
     if (arr(ed.temas).length) partes.push(h("section", { class: "secao", id: "mh-temas" }, h("div", { class: "wrap" },
       h("div", { class: "sec-head" }, h("span", { class: "num", "aria-hidden": "true" }, "◆"), h("h3", null, "o ano visto de perto"), h("p", null, "Análises que atravessam música, cinema e livros.")),
       h("div", { class: "mh-temas" }, arr(ed.temas).map((t) => h("article", null, h("h4", null, str(t.titulo)), arr(t.texto).map((p) => h("p", null, str(p)))))))));

@@ -122,3 +122,13 @@ disco que está no top da edição ] }. A página mostra a subseção depois dos
 6. Relatório curto: listas novas, mudanças no topo, o que ficou sem confirmação, hash do commit.
 
 Páginas por obra (botão "Página da obra", criadas sob demanda): roteiro em `tools/OBRA.md`.
+
+## Recortes de música (a partir de 23/12/2026)
+A pedido do Fabio, a área de música ganhou duas seções curadas, fora do consenso: **rock de 2026** (os discos de rock do
+consenso ampliado, na ordem dos pontos, com a lista de rock da Louder/Classic Rock como contraponto) e **brasil inquieto**
+(rock, prog, pós-rock e experimento das listas brasileiras do ano; recorte escolhido por ele). Ficam no documento auxiliar
+`<ano>~recortes-musica` (`tipo_doc: "recortes"`, `ed` = ano) = { secoes: [ { id, area, titulo, sub, abertura, criterio,
+obras (cartões como os de `obras`, mais `selo`), mais { titulo, itens no formato do ampliado }, lista_genero } ],
+listas_ref: [ listas usadas só aqui ] }. As listas dos recortes ficam em `listas_ref`, e não em `listas`, para nunca entrarem
+no `tools/melhores.py`. Nas rodadas, ao chegarem APCA e Scream & Yell, veja se algum disco do recorte brasileiro entrou e
+acrescente a lista em `listas_ref` e nas `listas` do cartão.
