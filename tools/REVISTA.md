@@ -105,8 +105,13 @@ Item que sai do layout de um mês não é apagado: fica no banco, com `secao` tr
   `temas` (8 a 10, cada um com `id`, `editoria`, `titulo`, `linha_fina`, `resumo` [3 a 4 parágrafos], `cobertura`
   [4 a 6 veículos de perfis diferentes com `fonte`, `perfil`, `enfoque`, `url`], `vieses`, `o_que_falta`, `perguntas`
   [3 a 4], `por_que_importa`, `aprofundar` [3 a 5 livros, artigos, podcasts ou documentários reais, com `tipo`,
-  `titulo`, `autor`, `ano`, `nota`, `url` quando houver]); `fora_do_radar` (4 a 6 assuntos que a cobertura ignorou,
+  `titulo`, `autor`, `ano`, `nota`, `url`]); `fora_do_radar` (4 a 6 assuntos que a cobertura ignorou,
   com `id`, `editoria`, `titulo`, `texto`, `ler` [{`fonte`, `titulo`, `url`}]).
+- **Conferência do `aprofundar` (pedido do Fabio, 24/12/2026).** Antes de gravar, abra uma página que confirme cada
+  indicação: título, autoria, ano, editora ou órgão, número da lei e o que a `nota` afirma. Nada de memória, e resultado
+  de busca sem abrir a página não vale. Prefira fonte primária e grave em `url` a página lida (agora obrigatório). O que
+  estiver errado se corrige; o que não se confirmar sai ou é trocado por outra indicação aberta e lida. É automático:
+  não pergunte ao Fabio, só conte no relatório o que mudou.
 - Cubra Brasil, Mundo, Ciência e universidades, Clima e Tecnologia; Rio quando houver.
 - Faça as leituras limpas das URLs de `cobertura` que ainda não estão em `leituras` (`tools/LEITURAS.md`, tipo "noticia").
 - Commit "Revista da semana de DD a DD/MM".
