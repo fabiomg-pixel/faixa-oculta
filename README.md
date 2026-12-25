@@ -11,3 +11,5 @@ O conteúdo nasce no artefato do claude.ai (https://claude.ai/artifact/955jruTrT
 - `tools/montar_site.py`: gera `index.html`, `data/` e `capas/` a partir de uma exportação do banco.
 
 As tarefas agendadas do Claude atualizam o artefato e depois rodam `tools/montar_site.py` e fazem push aqui.
+
+Como tudo se encaixa (rotinas, banco, página, publicação e cada script): [`docs/COMO_FUNCIONA.md`](docs/COMO_FUNCIONA.md).
