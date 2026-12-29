@@ -38,8 +38,7 @@ Lista lida por reprodução (Wikipedia, agregador) diz isso. Nada de posição, 
   valem (N + 1)/(2N), a média de uma ranqueada do mesmo tamanho. Soma; empate: mais listas, depois melhor posição. Normalizar pelo
   tamanho faz uma lista de 100 e uma de 10 pesarem parecido. `--conjunto principais` (o padrão) segue idêntico ao de antes: rode antes e
   depois e compare o `--saida`. Canções (`tipo: "cancoes"`) continuam fora.
-  Observação: no modo `principais` a Quatro Cinco Um recebe pontos pela posição na categoria (1º = 20), e não 10 como diz o texto de
-  `metodo`; foi mantido para não mudar o resultado atual. No ampliado ela vale como lista sem ranking.
+  Nas principais, a Quatro Cinco Um leva `ranqueada: false` e cada obra vale 10 (decisão do Fabio, 29/12/2026).
 - Cada área ganha `ampliado` { itens (top 20: pos, chave, titulo, autor, pontos, n_listas, listas), n_listas, n_principais,
   n_complementares }. As obras novas do top 10 do ampliado têm cartão completo (texto, capa, painel, links); as que já estão em `obras`
   não repetem o cartão. A página mostra "em N listas" e as posições em cada lista (recolhíveis), ao lado do consenso das principais,
